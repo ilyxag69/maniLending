@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script data-mani-early-handoff>
+      document.addEventListener("click", function (event) {
+        try {
+          const link = event.target?.closest?.("a[data-product-cta]");
+          if (!link || link.getAttribute("aria-disabled") === "true") return;
+          const url = new URL(link.href);
+          if (url.origin !== "https://webapp.moimani.ai" || url.username || url.password) return;
+          const current = new URL(location.href).searchParams;
+          for (const key of ["source", "medium", "campaign", "content", "term"]) {
+            const value = current.get(`utm_${key}`);
+            if (value) url.searchParams.set(`utm_${key}`, value.replace(/[\r\n\t]/g, " ").slice(0, 100));
+          }
+          link.href = url.href;
+        } catch {}
+      }, true);
+    </script>
+  <title>Как сравнить кэшбэк по картам разных банков | Мани</title>
+  <meta name="description" content="Сравни кэшбэк в супермаркете, аптеке или на заправке. Примеры расчёта и действующие категории подключённых карт в «Мой кешбэк»" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://moimani.ai/keshbek-po-kartam" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="mani" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:url" content="https://moimani.ai/keshbek-po-kartam" />
+  <meta property="og:title" content="Как сравнить кэшбэк по картам разных банков" />
+  <meta property="og:description" content="Сравни кэшбэк в супермаркете, аптеке или на заправке. Примеры расчёта и действующие категории подключённых карт в «Мой кешбэк»" />
+  <meta property="og:image" content="https://moimani.ai/og-image-v6.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="mani, ИИ-помощник по личным финансам" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Как сравнить кэшбэк по картам разных банков" />
+  <meta name="twitter:description" content="Сравни кэшбэк в супермаркете, аптеке или на заправке. Примеры расчёта и действующие категории подключённых карт в «Мой кешбэк»" />
+  <meta name="twitter:image" content="https://moimani.ai/og-image-v6.jpg" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="preload" href="/assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/guide-base.min.css?v=20260923-1" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20260902-mobile-polish-1" />
+  <link rel="stylesheet" href="/secondary-pages-modern.css?v=20260903-unified-1" />
+<link rel="stylesheet" href="/guide-pages.css?v=20260923-links-2" />
+
+
+
+  <link rel="stylesheet" href="/release-readiness.css?v=20260918-1" />
+<link rel="stylesheet" href="/launch-20261027.css?v=20261020-1" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Как сравнить кэшбэк по картам разных банков","description":"Сравни кэшбэк в супермаркете, аптеке или на заправке. Примеры расчёта и действующие категории подключённых карт в «Мой кешбэк»","inLanguage":"ru-RU","datePublished":"2026-11-30T14:24:03+00:00","dateModified":"2026-12-11","author":{"@type":"Organization","name":"Команда mani","url":"https://moimani.ai/"},"publisher":{"@type":"Organization","name":"Команда mani","url":"https://moimani.ai/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://moimani.ai/keshbek-po-kartam"},"image":"https://moimani.ai/og-image-v6.jpg","about":{"@id":"https://moimani.ai/#app"}}</script>
+<link rel="stylesheet" href="/clarity-shell.css?v=20261106-1" />
+<link rel="stylesheet" href="/site-footer.css?v=20261106-air-1" />
+<link rel="stylesheet" href="/assets/landing-people-v1/growth-20261130.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://moimani.ai/"}, {"@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://moimani.ai/guides"}, {"@type": "ListItem", "position": 3, "name": "Кэшбэк по картам", "item": "https://moimani.ai/keshbek-po-kartam"}]}</script>
+<link rel="stylesheet" href="/assets/landing-people-v1/cashback-20261130.css">
+<style>
+  #mani-start { scroll-margin-top: 6.5rem; }
+  .gp-jump { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-top: 1.15rem; }
+  .gp-jump a { text-underline-offset: .2em; }
+  #guide-phone-handoff { width: min(25rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); box-sizing: border-box; border: 1px solid #dfe4ea; border-radius: 22px; background: #fff; padding: 1.4rem; color: #141c28; }
+  #guide-phone-handoff::backdrop { background: rgb(17 26 39 / .57); }
+  #guide-phone-handoff h2 { margin: 0 0 .45rem; font-size: 1.4rem; }
+  #guide-phone-handoff p { margin: 0 0 .8rem; }
+  #guide-phone-handoff p:empty { display: none; }
+  #guide-phone-handoff img:not([hidden]) { display: block; height: auto; margin: 0 auto .8rem; max-width: 100%; }
+  #guide-phone-handoff input { display: block; width: 100%; box-sizing: border-box; padding: .55rem; margin-bottom: .8rem; color: inherit; background: #f5f7fa; border: 1px solid #cbd4df; border-radius: 8px; }
+  .guide-handoff-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  .guide-handoff-actions form { margin: 0; }
+  .guide-handoff-actions form button { min-height: 44px; padding: .4rem .8rem; border: 1px solid #cbd4df; border-radius: 10px; background: #f5f7fa; color: inherit; font: inherit; }
+</style>
+</head>
+<body class="nm-page nm-secondary-page gp-site-page">
+  <header class="header nm-header"><a class="logo nm-logo" href="/" aria-label="mani, на главную"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><nav class="nav nm-nav" aria-label="Основная навигация"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a></nav><a class="nm-button nm-button-primary nm-header-cta" href="https://webapp.moimani.ai/" data-product-cta data-early-access="header">Открыть Мани</a><button class="menu nm-menu" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button></header>
+<div class="mobile-menu-panel nm-mobile-menu" aria-hidden="true"><nav aria-label="Мобильное меню"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a><a href="/faq">Вопросы и ответы</a><a href="/#contacts">Связь с командой</a></nav><a class="nm-button nm-button-primary" href="https://webapp.moimani.ai/" data-product-cta data-early-access="mobile-menu">Открыть Мани</a></div>
+
+  <main class="gp-page">
+    <nav class="gp-breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a><span aria-hidden="true">/</span>
+      <a href="/guides" data-growth-handoff>Гайды</a><span aria-hidden="true">/</span>
+      <span>Кэшбэк по картам</span>
+    </nav>
+    <section class="gp-hero gp-glass cashback-guide-hero">
+      <div>
+        <h1>Кэшбэк по картам <span>разных банков</span></h1>
+        <p class="gp-lead">У кассы обычно некогда проверять каждый банк. Открой «Мой кешбэк» в Мани, выбери категорию покупки и сравни доступные ставки своих карт на одном экране</p>
+      </div>
+    </section>
+    <p class="release-editorial">Команда Мани · <time datetime="2026-12-11">11 декабря 2026</time></p>
+    <div class="gp-layout">
+      <article class="gp-section gp-glass gp-article-body">
+        <section>
+          <h2 id="moi-keshbek">Где посмотреть кэшбэк в Мани</h2>
+          <ol>
+            <li>Открой Мани на телефоне и подключи банки, карты которых используешь</li>
+            <li>В «Финансах» найди раздел «Мой кешбэк»</li>
+            <li>Нажми на нужную категорию, чтобы увидеть ставки банков. Если её нет среди быстрых вариантов, открой «Все ставки» и выбери банк</li>
+          </ol>
+          <p>Рядом со ставкой видно, как банк начисляет кэшбэк, когда действует категория и на какую дату есть данные</p>
+        </section>
+        <section>
+          <h2>Какой картой выгоднее платить у кассы</h2>
+          <p>Если корзина продуктов стоит 2&nbsp;400&nbsp;₽, при ставке 5% вернётся 120&nbsp;₽, а при 1% вернётся 24&nbsp;₽. Разница 96&nbsp;₽. Это условный пример для рублёвого кэшбэка, когда покупка подходит под категорию и лимита хватает</p>
+          <ul>
+            <li><strong>Аптека.</strong> Чек на 1&nbsp;500&nbsp;₽. При 7% получилось бы 105&nbsp;₽, но до лимита осталось 30&nbsp;₽. Другая карта с 5% принесёт 75&nbsp;₽, если у неё хватает лимита</li>
+            <li><strong>Заправка.</strong> На этой же карте для АЗС может действовать другая ставка. Сравни категорию «Заправки» и проверь, подходит ли способ оплаты под условия банка</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Что проверить вместе с процентом</h2>
+          <ul>
+            <li><strong>Категория покупки.</strong> Её определяет банк по данным операции. Одно название магазина не гарантирует ставку</li>
+            <li><strong>Лимит на месяц.</strong> Когда он почти исчерпан, получишь меньше суммы, рассчитанной по ставке</li>
+            <li><strong>Рубли или баллы.</strong> Если начисляют баллы, узнай, на что их можно потратить и по какому курсу</li>
+          </ul>
+          <p>Точные правила смотри у своего банка. Например, <a href="https://www.tbank.ru/bank/help/debit-cards/tinkoff-black/earn-with-card/regular-cashback/">как Т‑Банк определяет категории</a> и <a href="https://www.sberbank.ru/ru/person/help/faq_sberspasibo">как работают бонусы и лимиты СберСпасибо</a></p><p><a href="/dannye-v-mani#dostupnye-banki" data-growth-handoff>Какие банки и данные доступны в Мани</a></p>
+        </section>
+        <section>
+          <h2>Почему моей категории нет в списке?</h2>
+          <p>В сводке видны подтверждённые ставки, которые удалось получить от подключённых банков. Если данных пока нет или ты ещё не выбрал категории на этот месяц, проверь раздел кэшбэка в своём банке</p>
+        </section>
+      </article>
+      <aside class="gp-side">
+        <section class="gp-cta gp-glass" id="mani-start"><h2>Сравни свои карты перед оплатой</h2><p>После входа открой «Финансы», затем «Мой кешбэк». Для сравнения выбери одну категорию, например «Супермаркеты». Ставки появятся, если подключённые банки передали данные</p><a class="gp-button" href="https://webapp.moimani.ai/" data-product-cta data-guide-start="overview" data-early-access="cashback_guide" data-web-cta-label="Сравнить кэшбэк в Мани">Сравнить кэшбэк в Мани</a></section>
+        <section class="gp-related gp-glass">
+          <h2>По теме</h2>
+          <nav>
+            <a href="/#cashback" data-growth-handoff>Пример сравнения на главной</a>
+            <a href="/obiedinit-scheta" data-growth-handoff>Как собрать счета разных банков вместе</a>
+            <a href="/pokupki-i-cheki" data-growth-handoff>Как найти покупку в Мани</a>
+          </nav>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="nm-footer" id="site-footer">
+      <div class="nm-container nm-footer-grid">
+        <div class="nm-footer-brand"><a href="/#top" aria-label="mani, наверх"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><p>mani. Финансовый радар с характером</p></div>
+        <nav aria-label="Навигация в подвале"><a href="/#about">О приложении</a><a href="/#features">Возможности</a><a href="/#security">Безопасность</a><a href="/#contacts">Контакты</a><a href="/guides">Гайды</a><a href="/faq">FAQ</a></nav>
+        <nav aria-label="Юридические документы"><a href="/terms">Пользовательское соглашение</a><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
+        <p class="nm-copyright">© 2026 mani</p>
+      </div>
+    </footer>
+  <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3681438;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript>
+  <script src="/analytics-client.js?v=ac27e1d875bd"></script><script src="/product-config.js?v=20261106-clarity"></script><script src="/assets/landing-people-v1/product-status-growth-20261130.js"></script><script src="/assets/landing-people-v1/guide-page-analytics-20261211.js"></script>
+  <script>const menu=document.querySelector('.nm-menu'),nav=document.querySelector('.nm-mobile-menu');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)});</script>
+<dialog id="guide-phone-handoff" aria-labelledby="guide-handoff-title">
+  <h2 id="guide-handoff-title">Продолжи на телефоне</h2>
+  <p>Наведи камеру на QR. Откроется нужный шаг этого гайда</p>
+  <img alt="QR для продолжения в Мани" width="224" height="224" hidden>
+  <input type="text" readonly aria-label="Ссылка для телефона">
+  <div class="guide-handoff-actions">
+    <button class="gp-button" type="button" data-handoff-copy>Скопировать ссылку</button>
+    <form method="dialog"><button type="submit" autofocus>Закрыть</button></form>
+  </div>
+  <p role="status" aria-live="polite"></p>
+</dialog>
+<script src="/assets/landing-people-v1/guide-handoff-20261211.js"></script>
+</body>
+</html>

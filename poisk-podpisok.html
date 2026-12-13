@@ -2,19 +2,51 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Калькулятор подписок: расходы за месяц и год | mani</title>
-  <meta name="description" content="Посчитай стоимость подписок за месяц и год без регистрации. Отметь сервисы, которые хочешь отключить, и узнай, где проверить регулярные списания" />
+    <script data-mani-early-handoff>
+      document.addEventListener("click", function (event) {
+        try {
+          const link = event.target?.closest?.("a[data-product-cta]");
+          if (!link || link.getAttribute("aria-disabled") === "true") return;
+          const url = new URL(link.href);
+          if (url.origin !== "https://webapp.moimani.ai" || url.username || url.password) return;
+          const current = new URL(location.href).searchParams;
+          for (const key of ["source", "medium", "campaign", "content", "term"]) {
+            const value = current.get(`utm_${key}`);
+            if (value) url.searchParams.set(`utm_${key}`, value.replace(/[\r\n\t]/g, " ").slice(0, 100));
+          }
+          link.href = url.href;
+        } catch {}
+      }, true);
+    </script>
+  <title>Как найти платные подписки | Калькулятор подписок Мани</title>
+  <meta name="description" content="Где искать активные подписки и регулярные списания по карте. Посчитай плату за месяц и за год в бесплатном калькуляторе Мани" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" /><link rel="canonical" href="https://moimani.ai/poisk-podpisok" />
-  <meta property="og:type" content="article" /><meta property="og:site_name" content="mani" /><meta property="og:locale" content="ru_RU" /><meta property="og:url" content="https://moimani.ai/poisk-podpisok" /><meta property="og:title" content="Калькулятор подписок: расходы за месяц и год" /><meta property="og:description" content="Посчитай расходы за месяц и год, отметь ненужные сервисы и проверь регулярные списания" /><meta property="og:image" content="https://moimani.ai/og-image-v6.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="mani помогает находить регулярные списания" />
-  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Калькулятор подписок: расходы за месяц и год" /><meta name="twitter:description" content="Посчитай расходы за месяц и год, отметь ненужные сервисы и проверь регулярные списания" /><meta name="twitter:image" content="https://moimani.ai/og-image-v6.jpg" />
+  <meta property="og:type" content="article" /><meta property="og:site_name" content="mani" /><meta property="og:locale" content="ru_RU" /><meta property="og:url" content="https://moimani.ai/poisk-podpisok" /><meta property="og:title" content="Как найти платные подписки и посчитать их стоимость" /><meta property="og:description" content="Где искать активные подписки и регулярные списания по карте. Посчитай плату за месяц и за год в бесплатном калькуляторе Мани" /><meta property="og:image" content="https://moimani.ai/og-image-v6.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="mani помогает находить регулярные списания" />
+  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Как найти платные подписки и посчитать их стоимость" /><meta name="twitter:description" content="Где искать активные подписки и регулярные списания по карте. Посчитай плату за месяц и за год в бесплатном калькуляторе Мани" /><meta name="twitter:image" content="https://moimani.ai/og-image-v6.jpg" />
 <link rel="icon" href="/assets/favicon.png" /><link rel="preload" href="/assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin /><link rel="stylesheet" href="/guide-base.min.css?v=20260923-1" /><link rel="stylesheet" href="/site-chrome.css?v=20260902-mobile-polish-1" /><link rel="stylesheet" href="/secondary-pages-modern.css?v=20260903-unified-1" /><link rel="stylesheet" href="/guide-pages.css?v=20260923-links-2" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Калькулятор подписок и проверка регулярных списаний","description":"Расчёт стоимости подписок за месяц и год и проверка регулярных списаний","datePublished":"2026-09-03","dateModified":"2026-10-02","inLanguage":"ru-RU","mainEntityOfPage":"https://moimani.ai/poisk-podpisok","author":{"@type":"Organization","name":"Команда mani","url":"https://moimani.ai/"},"image":"https://moimani.ai/og-image-v6.jpg","publisher":{"@type":"Organization","name":"mani","url":"https://moimani.ai/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Как найти платные подписки и посчитать их стоимость","description":"Где искать активные подписки и регулярные списания по карте. Посчитай плату за месяц и за год в бесплатном калькуляторе Мани","datePublished":"2026-09-03","dateModified":"2026-12-11","inLanguage":"ru-RU","mainEntityOfPage":{"@type":"WebPage","@id":"https://moimani.ai/poisk-podpisok"},"author":{"@type":"Organization","name":"Команда mani","url":"https://moimani.ai/"},"image":"https://moimani.ai/og-image-v6.jpg","publisher":{"@type":"Organization","name":"mani","url":"https://moimani.ai/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://moimani.ai/"},{"@type":"ListItem","position":2,"name":"Гайды","item":"https://moimani.ai/guides"},{"@type":"ListItem","position":3,"name":"Забытые подписки","item":"https://moimani.ai/poisk-podpisok"}]}</script>
   <link rel="stylesheet" href="/release-readiness.css?v=20260918-1" />
   <link rel="stylesheet" href="/assets/budget-calculator/calculator.css?v=2" />
 <link rel="stylesheet" href="/launch-20261027.css?v=20261020-1" />
 <link rel="stylesheet" href="/clarity-shell.css?v=20261106-1" />
 <link rel="stylesheet" href="/site-footer.css?v=20261106-air-1" />
+
+<style>
+  #mani-start { scroll-margin-top: 6.5rem; }
+  .gp-jump { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-top: 1.15rem; }
+  .gp-jump a { text-underline-offset: .2em; }
+  #guide-phone-handoff { width: min(25rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); box-sizing: border-box; border: 1px solid #dfe4ea; border-radius: 22px; background: #fff; padding: 1.4rem; color: #141c28; }
+  #guide-phone-handoff::backdrop { background: rgb(17 26 39 / .57); }
+  #guide-phone-handoff h2 { margin: 0 0 .45rem; font-size: 1.4rem; }
+  #guide-phone-handoff p { margin: 0 0 .8rem; }
+  #guide-phone-handoff p:empty { display: none; }
+  #guide-phone-handoff img:not([hidden]) { display: block; height: auto; margin: 0 auto .8rem; max-width: 100%; }
+  #guide-phone-handoff input { display: block; width: 100%; box-sizing: border-box; padding: .55rem; margin-bottom: .8rem; color: inherit; background: #f5f7fa; border: 1px solid #cbd4df; border-radius: 8px; }
+  .guide-handoff-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  .guide-handoff-actions form { margin: 0; }
+  .guide-handoff-actions form button { min-height: 44px; padding: .4rem .8rem; border: 1px solid #cbd4df; border-radius: 10px; background: #f5f7fa; color: inherit; font: inherit; }
+</style>
 </head>
 <body class="nm-page nm-secondary-page gp-site-page">
   <header class="header nm-header"><a class="logo nm-logo" href="/" aria-label="mani, на главную"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><nav class="nav nm-nav" aria-label="Основная навигация"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a></nav><a class="nm-button nm-button-primary nm-header-cta" href="https://webapp.moimani.ai/" data-product-cta data-early-access="header">Открыть Мани</a><button class="menu nm-menu" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button></header>
@@ -22,7 +54,7 @@
   <main class="gp-page">
 <p class="gp-launch-note" data-launch-state role="status">Веб версия уже доступна</p>
     <nav class="gp-breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/guides">Гайды</a><span aria-hidden="true">/</span><span>Забытые подписки</span></nav>
-    <section class="gp-hero gp-glass"><div><p class="gp-kicker">Подписки и регулярные списания</p><h1>Найди сервисы, которые <span>тихо продолжают списывать деньги</span></h1><p class="gp-lead">Подписка становится проблемой не из-за цены, а когда ты перестаёшь ею пользоваться и перестаёшь замечать списание</p></div><aside class="gp-hero-note"><strong>Не отменяй всё подряд</strong><p>Цель проверки не урезать жизнь, а оставить только то, чем ты действительно пользуешься</p></aside></section>
+    <section class="gp-hero gp-glass"><div><p class="gp-kicker">Подписки и регулярные списания</p><h1>Как найти платные подписки <span>и посчитать их стоимость</span></h1><p class="gp-lead">Посмотри активные подписки в App Store или Google Play, затем проверь банковские операции и личные кабинеты сервисов. Выпиши найденные платежи и посчитай, во сколько они обходятся за месяц и год</p></div><aside class="gp-hero-note"><strong>Не отменяй всё подряд</strong><p>Цель проверки не урезать жизнь, а оставить только то, чем ты действительно пользуешься</p></aside></section>
     <section class="gp-section gp-glass" id="calculator" aria-labelledby="subscriptions-title">
       <h2 id="subscriptions-title">Сколько стоят твои подписки <span>за год</span></h2>
       <p>Добавь платежи вручную и отметь сервисы, которые думаешь отключить. Калькулятор покажет разницу, но ничего не отменит и не подключится к банку</p>
@@ -48,16 +80,17 @@
         <dl class="subscription-summary"><div><dt>За год</dt><dd data-total="annual"></dd></div><div><dt>В среднем за месяц</dt><dd data-total="monthly"></dd></div><div><dt>Отмечено к отключению, за год</dt><dd data-total="removable"></dd></div><div><dt>Останется после отключения, за год</dt><dd data-total="remaining"></dd></div></dl>
         <p>Считаем 12 ежемесячных или 52 еженедельных платежа за год. Месячная сумма усреднена, это не календарь ближайших списаний</p>
         <p>Разница предполагает неизменные цены и отсутствие будущих платежей по отмеченным подпискам. Уже оплаченные периоды не возвращаются автоматически, проверь условия отмены в каждом сервисе</p>
-        <p>Хочешь видеть счета и операции в одной картине? Познакомься с mani. Предполагаемые повторы в загруженной истории нужно сверять с условиями самого сервиса</p>
-        <a class="gp-button" href="https://webapp.moimani.ai/" data-product-cta>Открыть Мани</a>
+        <p><strong>А если вспомнил не все подписки?</strong> Открой Мани и посмотри историю операций подключённых банков. В «Деньги за месяц» найди похожие списания по сумме или названию. Дату продления проверь в самом сервисе</p>
+        <a class="gp-button" href="https://webapp.moimani.ai/?view=assistant" data-product-cta data-guide-start="assistant" data-early-access="subscriptions_result_first_question" data-web-cta-label="Обсудить списания с Мани">Обсудить списания с Мани</a>
         <button type="button" id="subscriptions-share">Поделиться калькулятором</button>
         <p id="subscriptions-share-status" role="status"></p>
       </section>
       <noscript><p>Для интерактивного расчёта включи JavaScript. Или умножь каждый месячный платёж на 12, недельный на 52 и сложи с годовыми платежами</p></noscript>
     </section>
-    <p class="release-editorial">Команда mani · Обновлено 2 октября 2026 · 5 минут на чтение</p><div class="gp-layout"><div class="gp-content"><section class="gp-section gp-glass" id="find-all"><h2>Где найти все подписки: <span>проверь три места</span></h2><p>Одного списка на телефоне недостаточно. Подписка, оплаченная на сайте, может не появиться в App Store или Google Play</p><ul class="gp-checklist"><li><strong>Магазины приложений:</strong> проверь подписки в каждом своём аккаунте Apple и Google</li><li><strong>Выписки по всем картам:</strong> ищи повторные списания за последние несколько месяцев, включая годовые оплаты</li><li><strong>Почта и кабинеты сервисов:</strong> найди чеки, письма о пробном периоде и дату продления</li></ul><p>Регулярный платёж не обязательно подписка: аренда, кредит и повторные покупки требуют другой проверки. Сверяй получателя, сумму и условия сервиса</p><div class="gp-grid"><article class="gp-card"><b>Яндекс Плюс</b><p>Отмена в кабинете, магазине приложений или у партнёра</p><a href="/otmenit-yandex-plus">Отключить продление Плюса</a></article><article class="gp-card"><b>Иви</b><p>Проверка способа оплаты и отмена после просмотра на телефоне или телевизоре</p><a href="/otmenit-ivi">Отключить продление Иви</a></article></div></section>
+    <p class="release-editorial">Команда mani · Обновлено 11 декабря 2026 · 5 минут на чтение</p><div class="gp-layout"><div class="gp-content"><section class="gp-section gp-glass" id="find-all"><h2>Где найти все подписки: <span>проверь три места</span></h2><p>Одного списка на телефоне недостаточно. Подписка, оплаченная на сайте, может не появиться в App Store или Google Play</p><ul class="gp-checklist"><li><strong>Магазины приложений:</strong> проверь подписки в каждом своём аккаунте Apple и Google</li><li><strong>Выписки по всем картам:</strong> ищи повторные списания за последние несколько месяцев, включая годовые оплаты</li><li><strong>Почта и кабинеты сервисов:</strong> найди чеки, письма о пробном периоде и дату продления</li></ul><p>Регулярный платёж не обязательно подписка: аренда, кредит и повторные покупки требуют другой проверки. Сверяй получателя, сумму и условия сервиса</p><div class="gp-grid"><article class="gp-card"><b>Яндекс Плюс</b><p>Отмена в кабинете, магазине приложений или у партнёра</p><a href="/otmenit-yandex-plus">Отключить продление Плюса</a></article><article class="gp-card"><b>Иви</b><p>Проверка способа оплаты и отмена после просмотра на телефоне или телевизоре</p><a href="/otmenit-ivi">Отключить продление Иви</a></article></div></section>
 
-      <section class="gp-section gp-glass" id="cancel-subscription" aria-labelledby="cancel-title">
+      <section class="gp-section gp-glass" id="gde-iskat-podpiski"><h2>Как найти подписки по списаниям с карты</h2><p>Открой операции за несколько месяцев и поищи повторяющиеся названия и одинаковые суммы. Повтор может быть подпиской, платой за обслуживание или обычной покупкой. Дату и способ отмены проверь в сервисе или магазине приложений, где подключал подписку</p><p>Подписка на 299 ₽ в месяц стоит 3&nbsp;588 ₽ в год. Если платёж уже есть в истории, добавь его в калькулятор, чтобы увидеть общий годовой итог</p></section>
+<section class="gp-section gp-glass" id="cancel-subscription" aria-labelledby="cancel-title">
         <h2 id="cancel-title">Как отменить подписку: <span>начни с места оплаты</span></h2>
         <p>Приложение можно удалить за секунду. Подписка при этом может остаться и продолжить списания. Найди чек в почте или историю покупок: важно, кто оформил платёж, а не какой у тебя телефон</p>
         <h3>Оплата через Apple</h3>
@@ -77,17 +110,30 @@
       <section class="gp-section gp-glass"><h2>Проверка, которая <span>не требует приложения</span></h2><ul class="gp-checklist"><li>Открой операции за последние три месяца и найди одинаковые или близкие суммы</li><li>Проверь списания, которые повторяются примерно в одну дату</li><li>Посмотри раздел подписок в App Store, Google Play и личных кабинетах сервисов</li><li>Отметь, когда ты в последний раз пользовался каждым платным сервисом</li><li>Отключи только то, что точно не приносит пользы, и поставь напоминание проверить результат через месяц</li></ul></section>
       <section class="gp-section gp-glass"><h2>Что меняется, когда <span>повторы ищутся автоматически</span></h2><p>В mani есть распознавание предполагаемых повторений в сохранённой истории. Сумма, даты и периодичность помогают заметить кандидата, но не подтверждают договор, подписку или будущий счёт</p><p>Это не означает, что каждое регулярное списание лишнее. mani помогает заметить повтор, а решение оставить или отключить сервис остаётся за тобой</p></section>
       <section class="gp-section gp-glass"><h2>Повторный платёж <span>ещё не забытая подписка</span></h2><p class="release-editorial">Учебный пример, суммы условные</p><div class="release-example"><p>499 ₽ одному сервису примерно в один день три месяца подряд похоже на подписку. Три покупки по 499 ₽ в магазине могут быть обычными покупками</p><p>Открой описание операции и проверь историю покупок в магазине приложений или личном кабинете сервиса. Уточни, когда будет следующее списание и нужен ли тебе доступ</p><p><strong>Перед отменой:</strong> прочитай условия самого сервиса. Удаление приложения не обязательно прекращает подписку, а банковская блокировка платежа не заменяет расторжение договора</p></div></section>
-    </div><aside class="gp-side"><section class="gp-cta gp-glass"><h2>Начни с общей картины платежей</h2><p>Веб версия Мани уже доступна на смартфоне. Проверь доступную историю и предполагаемые повторы. Подписку отключают в самом сервисе, не в mani</p><p><strong>Для первых 1000 пользователей 0 ₽/мес навсегда</strong></p><p>Помоги нам улучшить mani: <a href="/#contacts">присылай предложения, ошибки и отзывы</a></p><a class="gp-button" href="https://webapp.moimani.ai/" data-product-cta>Открыть Мани</a></section><section class="gp-related gp-glass"><h2>По теме</h2><nav><a href="/byudzhet-do-zarplaty#calculator">Рассчитать бюджет до зарплаты</a><a href="/kontrol-rashodov">Как контролировать расходы без таблиц</a><a href="/finansovyi-pomoshchnik">Что умеет финансовый помощник с ИИ</a><a href="/faq">Ответы о возможностях mani</a></nav></section></aside></div>
+    </div><aside class="gp-side"><section class="gp-cta gp-glass" id="mani-start"><h2>Начни с общей картины платежей</h2><p>Веб версия Мани уже доступна на смартфоне. Проверь доступную историю и предполагаемые повторы. Подписку отключают в самом сервисе, не в mani</p><p><strong>Для первых 1000 пользователей 0 ₽/мес навсегда</strong></p><p>Помоги нам улучшить mani: <a href="/#contacts">присылай предложения, ошибки и отзывы</a></p><p><strong>Первый вопрос в Мани</strong></p><p>«Как отличить подписку от другого регулярного платежа? Назови три признака»</p><a class="gp-button" href="https://webapp.moimani.ai/?view=assistant" data-product-cta data-guide-start="assistant" data-early-access="subscriptions_guide_first_question" data-web-cta-label="Открыть чат Мани">Открыть чат Мани</a></section><section class="gp-related gp-glass"><h2>По теме</h2><nav><a href="/sravnit-rashody#calculator" data-growth-handoff>Сравнить расходы за два месяца</a><a href="/otmenit-yandex-plus" data-growth-handoff>Как отключить Яндекс Плюс</a><a href="/otmenit-ivi" data-growth-handoff>Как отключить Иви</a><a href="/byudzhet-do-zarplaty#calculator">Рассчитать бюджет до зарплаты</a><a href="/kontrol-rashodov">Как контролировать расходы без таблиц</a><a href="/finansovyi-pomoshchnik">Что умеет финансовый помощник с ИИ</a><a href="/faq">Ответы о возможностях mani</a></nav></section></aside></div>
   </main>
   <footer class="nm-footer" id="site-footer">
       <div class="nm-container nm-footer-grid">
         <div class="nm-footer-brand"><a href="/#top" aria-label="mani, наверх"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><p>mani. Финансовый радар с характером</p></div>
         <nav aria-label="Навигация в подвале"><a href="/#about">О приложении</a><a href="/#features">Возможности</a><a href="/#security">Безопасность</a><a href="/#contacts">Контакты</a><a href="/guides">Гайды</a><a href="/faq">FAQ</a></nav>
-        <nav aria-label="Юридические документы"><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
+        <nav aria-label="Юридические документы"><a href="/terms">Пользовательское соглашение</a><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
         <p class="nm-copyright">© 2026 mani</p>
       </div>
     </footer>
-  <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3681438;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript><script src="/analytics-client.js?v=20260918-release-1"></script><script src="/product-config.js?v=20261106-clarity"></script><script src="/product-status.js?v=20261106-clarity"></script><script src="/page-analytics.js?v=20260918-release-1"></script><script>const menu=document.querySelector('.nm-menu'),nav=document.querySelector('.nm-mobile-menu');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)});</script>
+  <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3681438;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript><script src="/analytics-client.js?v=ac27e1d875bd"></script><script src="/product-config.js?v=20261106-clarity"></script><script src="/assets/landing-people-v1/product-status-growth-20261130.js"></script><script src="/assets/landing-people-v1/guide-page-analytics-20261211.js"></script><script>const menu=document.querySelector('.nm-menu'),nav=document.querySelector('.nm-mobile-menu');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)});</script>
   <script type="module" src="/assets/budget-calculator/subscriptions.js?v=1"></script>
+
+<dialog id="guide-phone-handoff" aria-labelledby="guide-handoff-title">
+  <h2 id="guide-handoff-title">Продолжи на телефоне</h2>
+  <p>Наведи камеру на QR. Откроется нужный шаг этого гайда</p>
+  <img alt="QR для продолжения в Мани" width="224" height="224" hidden>
+  <input type="text" readonly aria-label="Ссылка для телефона">
+  <div class="guide-handoff-actions">
+    <button class="gp-button" type="button" data-handoff-copy>Скопировать ссылку</button>
+    <form method="dialog"><button type="submit" autofocus>Закрыть</button></form>
+  </div>
+  <p role="status" aria-live="polite"></p>
+</dialog>
+<script src="/assets/landing-people-v1/guide-handoff-20261211.js"></script>
 </body>
 </html>

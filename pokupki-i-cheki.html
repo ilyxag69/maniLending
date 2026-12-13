@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script data-mani-early-handoff>
+      document.addEventListener("click", function (event) {
+        try {
+          const link = event.target?.closest?.("a[data-product-cta]");
+          if (!link || link.getAttribute("aria-disabled") === "true") return;
+          const url = new URL(link.href);
+          if (url.origin !== "https://webapp.moimani.ai" || url.username || url.password) return;
+          const current = new URL(location.href).searchParams;
+          for (const key of ["source", "medium", "campaign", "content", "term"]) {
+            const value = current.get(`utm_${key}`);
+            if (value) url.searchParams.set(`utm_${key}`, value.replace(/[\r\n\t]/g, " ").slice(0, 100));
+          }
+          link.href = url.href;
+        } catch {}
+      }, true);
+    </script>
+  <title>Учёт расходов по чекам и операциям банка в Мани</title>
+  <meta name="description" content="Отсканируй кассовый QR-код, посмотри товары и услуги в чеке, привяжи его к покупке или учти наличные в Мани" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://moimani.ai/pokupki-i-cheki" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="mani" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:url" content="https://moimani.ai/pokupki-i-cheki" />
+  <meta property="og:title" content="Как сканировать чек и найти покупку в Мани" />
+  <meta property="og:description" content="Отсканируй кассовый QR-код, посмотри товары и услуги в чеке, привяжи его к покупке или учти наличные в Мани" />
+  <meta property="og:image" content="https://moimani.ai/og-image-v6.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="mani, ИИ-помощник по личным финансам" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Как сканировать чек и найти покупку в Мани" />
+  <meta name="twitter:description" content="Отсканируй кассовый QR-код, посмотри товары и услуги в чеке, привяжи его к покупке или учти наличные в Мани" />
+  <meta name="twitter:image" content="https://moimani.ai/og-image-v6.jpg" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="preload" href="/assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/guide-base.min.css?v=20260923-1" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20260902-mobile-polish-1" />
+  <link rel="stylesheet" href="/secondary-pages-modern.css?v=20260903-unified-1" />
+<link rel="stylesheet" href="/guide-pages.css?v=20260923-links-2" />
+
+
+
+  <link rel="stylesheet" href="/release-readiness.css?v=20260918-1" />
+<link rel="stylesheet" href="/launch-20261027.css?v=20261020-1" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Как сканировать чек и найти покупку в Мани","description":"Отсканируй кассовый QR-код, посмотри товары и услуги в чеке, привяжи его к покупке или учти наличные в Мани","inLanguage":"ru-RU","datePublished":"2026-11-30","dateModified":"2026-12-13","author":{"@type":"Organization","name":"Команда mani","url":"https://moimani.ai/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://moimani.ai/pokupki-i-cheki"},"image":"https://moimani.ai/assets/landing-people-v1/receipt-guide-20261130.webp"}</script>
+<link rel="stylesheet" href="/clarity-shell.css?v=20261106-1" />
+<link rel="stylesheet" href="/site-footer.css?v=20261106-air-1" />
+<link rel="stylesheet" href="/assets/landing-people-v1/growth-20261130.css">
+<style data-mani-mobile-entry>
+@media (max-width: 370px) {
+  html body.nm-page header.nm-header,
+  html body.nm-page header.nm-header.is-compact {
+    gap: 6px !important;
+    padding-inline: 10px !important;
+  }
+  html body.nm-page header.nm-header a.nm-button.nm-header-cta[data-product-cta] {
+    display: inline-flex !important;
+    padding-inline: 9px !important;
+    white-space: nowrap;
+  }
+}
+</style>
+</head>
+<body class="nm-page nm-secondary-page gp-site-page">
+  <header class="header nm-header"><a class="logo nm-logo" href="/" aria-label="mani, на главную"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><nav class="nav nm-nav" aria-label="Основная навигация"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a></nav><a class="nm-button nm-button-primary nm-header-cta" href="https://webapp.moimani.ai/" data-product-cta data-early-access="header">Открыть Мани</a><button class="menu nm-menu" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button></header>
+<div class="mobile-menu-panel nm-mobile-menu" aria-hidden="true"><nav aria-label="Мобильное меню"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a><a href="/faq">Вопросы и ответы</a><a href="/#contacts">Связь с командой</a></nav><a class="nm-button nm-button-primary" href="https://webapp.moimani.ai/" data-product-cta data-early-access="mobile-menu">Открыть Мани</a></div>
+
+  <main class="gp-page"><p class="gp-launch-note" data-launch-state role="status">Веб версия уже доступна</p><nav class="gp-breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/guides">Гайды</a><span aria-hidden="true">/</span><span>Покупки и чеки</span></nav><section class="gp-hero gp-glass"><div><p class="gp-kicker">Покупки и чеки</p><h1>Одна сумма. <span>Что внутри чека?</span></h1><p class="gp-lead">Отсканируй QR-код на кассовом чеке. Когда чек загрузится, Мани покажет, за какие товары и услуги ты заплатил и сколько стоила каждая позиция.</p></div></section><div class="gp-layout">
+  <article class="gp-section gp-glass gp-article-body">
+    <section>
+      <h2 id="scan">Как добавить чек в Мани</h2>
+      <ol>
+        <li>Открой Мани на смартфоне и войди в аккаунт. На главной нажми «Сканировать чек».</li>
+        <li>Разреши доступ к камере. Наведи рамку на кассовый QR-код внизу чека. Рядом может быть другой код для оплаты.</li>
+        <li>Сверь продавца, сумму и позиции. Мани получает состав чека из ФНС. Если свежий чек ещё не найден, попробуй позже. Без списка позиций показать состав не получится.</li>
+      </ol>
+      <h2 id="payment">Картой или наличными?</h2>
+      <p>Если платил картой, проверь совпадение с операцией подключённого банка. Когда Мани предложит выбор, сверь дату и сумму перед привязкой.</p>
+      <p>Если платил наличными, выбери «Учесть наличными». Уже записал этот расход? Если Мани предложит похожую операцию, проверь её и привяжи чек к ней, чтобы не учитывать покупку дважды.</p>
+    </section>
+    <section>
+      <h2 id="purchase">Как найти покупку по сумме или магазину</h2>
+      <p>В Мани открой «Финансы» → «Деньги за месяц». Выбери период, при необходимости уточни банк. В поиске попробуй название магазина или сумму из уведомления</p>
+      <p>Для списка покупок открой «Покупки и состав чеков». Фильтр «С товарами» покажет покупки, по которым уже есть подтверждённые позиции</p>
+    </section>
+    <section>
+      <h2>Что видно в доступном чеке</h2>
+      <p>В чеке могут быть название магазина, товары, количество, цены и итог. Допустим, в истории списано 359 ₽. В учебном чеке два йогурта по 79 ₽ и чай за 201 ₽. Теперь понятно, из чего сложилась сумма</p>
+      <img class="gp-feature-shot" src="/assets/landing-people-v1/receipt-guide-20261130.webp" alt="Учебный чек Мани на 359 рублей: два йогурта и чай" width="390" height="410" loading="lazy" decoding="async">
+      <p>Иногда состав покупки уже передал банк. Если видна только сумма, открой операцию и выбери «Прикрепить чек». Сверь позиции с бумажным чеком.</p>
+    </section>
+    <section>
+      <h2>Что проверить, если состава нет</h2>
+      <ol>
+        <li>Сверь дату, сумму и магазин с операцией в банке</li>
+        <li>Посмотри электронную почту, историю заказов или личный кабинет магазина</li>
+        <li>Если списание чужое, обратись в банк. Вот <a href="/neznakomoe-spisanie">что делать при незнакомом списании</a></li>
+      </ol>
+      <p>Уже есть фото или файл чека? Приложи его в чате Мани и попроси выделить позиции, суммы или то, что нужно перепроверить. Сверяй ответ с самим документом</p>
+    </section>
+  </article>
+  <aside class="gp-side">
+    <section class="gp-cta gp-glass">
+      <h2>Проверь первый чек</h2>
+      <p>Открой Мани на телефоне. Возьми свой кассовый чек и нажми «Сканировать чек» на главной.</p>
+      <a class="gp-button" href="https://webapp.moimani.ai/" data-product-cta data-early-access="purchase_guide">Открыть Мани</a>
+    </section>
+    <section class="gp-related gp-glass">
+      <h2>По теме</h2>
+      <nav><a href="/razbor-bankovskoy-vypiski" data-growth-handoff>Как найти операцию в выписке</a><a href="/neznakomoe-spisanie" data-growth-handoff>Что делать при незнакомом списании</a>
+        <a href="/start-mani">Как начать пользоваться Мани</a>
+        <a href="/dannye-v-mani">Как проверить данные в Мани</a>
+        <a href="/voprosy-mani">Что спросить у Мани о расходах</a>
+      </nav>
+    </section>
+  </aside>
+</div>
+</main>
+
+  <footer class="nm-footer" id="site-footer">
+      <div class="nm-container nm-footer-grid">
+        <div class="nm-footer-brand"><a href="/#top" aria-label="mani, наверх"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><p>mani. Финансовый радар с характером</p></div>
+        <nav aria-label="Навигация в подвале"><a href="/#about">О приложении</a><a href="/#features">Возможности</a><a href="/#security">Безопасность</a><a href="/#contacts">Контакты</a><a href="/guides">Гайды</a><a href="/faq">FAQ</a></nav>
+        <nav aria-label="Юридические документы"><a href="/terms">Пользовательское соглашение</a><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
+        <p class="nm-copyright">© 2026 mani</p>
+      </div>
+    </footer>
+  <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3681438;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript>
+  <script src="/analytics-client.js?v=ac27e1d875bd"></script><script src="/product-config.js?v=20261106-clarity"></script><script src="/assets/landing-people-v1/product-status-growth-20261130.js"></script><script src="/page-analytics.js?v=50fbf75c93f2"></script>
+  <script>const menu=document.querySelector('.nm-menu'),nav=document.querySelector('.nm-mobile-menu');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)});</script>
+</body>
+</html>

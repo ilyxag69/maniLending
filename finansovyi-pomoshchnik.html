@@ -2,18 +2,49 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Финансовый помощник с ИИ: возможности и границы | mani</title>
-  <meta name="description" content="Что должен уметь финансовый помощник с ИИ, какие задачи он ускоряет и почему окончательное решение всегда остаётся за пользователем" />
+    <script data-mani-early-handoff>
+      document.addEventListener("click", function (event) {
+        try {
+          const link = event.target?.closest?.("a[data-product-cta]");
+          if (!link || link.getAttribute("aria-disabled") === "true") return;
+          const url = new URL(link.href);
+          if (url.origin !== "https://webapp.moimani.ai" || url.username || url.password) return;
+          const current = new URL(location.href).searchParams;
+          for (const key of ["source", "medium", "campaign", "content", "term"]) {
+            const value = current.get(`utm_${key}`);
+            if (value) url.searchParams.set(`utm_${key}`, value.replace(/[\r\n\t]/g, " ").slice(0, 100));
+          }
+          link.href = url.href;
+        } catch {}
+      }, true);
+    </script>
+  <title>Что умеет ИИ помощник Мани для личных финансов | Мани</title>
+  <meta name="description" content="Мани объединяет счета, операции и кэшбэк подключённых банков. В чате можно найти причину роста расходов, разобрать чек или выписку и проверить ближайшие платежи" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" /><link rel="canonical" href="https://moimani.ai/finansovyi-pomoshchnik" />
-  <meta property="og:type" content="article" /><meta property="og:site_name" content="mani" /><meta property="og:locale" content="ru_RU" /><meta property="og:url" content="https://moimani.ai/finansovyi-pomoshchnik" /><meta property="og:title" content="Финансовый помощник с ИИ: возможности и границы" /><meta property="og:description" content="Где ИИ экономит время, а где решение остаётся за человеком" /><meta property="og:image" content="https://moimani.ai/og-image-v6.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="mani, финансовый помощник с искусственным интеллектом" />
-  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Финансовый помощник с ИИ: возможности и границы" /><meta name="twitter:description" content="Где ИИ экономит время, а где решение остаётся за человеком" /><meta name="twitter:image" content="https://moimani.ai/og-image-v6.jpg" />
+  <meta property="og:type" content="article" /><meta property="og:site_name" content="mani" /><meta property="og:locale" content="ru_RU" /><meta property="og:url" content="https://moimani.ai/finansovyi-pomoshchnik" /><meta property="og:title" content="Что умеет ИИ помощник Мани для личных финансов" /><meta property="og:description" content="Мани объединяет счета, операции и кэшбэк подключённых банков. В чате можно найти причину роста расходов, разобрать чек или выписку и проверить ближайшие платежи" /><meta property="og:image" content="https://moimani.ai/og-image-v6.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="mani, финансовый помощник с искусственным интеллектом" />
+  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Что умеет ИИ помощник Мани для личных финансов" /><meta name="twitter:description" content="Мани объединяет счета, операции и кэшбэк подключённых банков. В чате можно найти причину роста расходов, разобрать чек или выписку и проверить ближайшие платежи" /><meta name="twitter:image" content="https://moimani.ai/og-image-v6.jpg" />
 <link rel="icon" href="/assets/favicon.png" /><link rel="preload" href="/assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin /><link rel="stylesheet" href="/guide-base.min.css?v=20260923-1" /><link rel="stylesheet" href="/site-chrome.css?v=20260902-mobile-polish-1" /><link rel="stylesheet" href="/secondary-pages-modern.css?v=20260903-unified-1" /><link rel="stylesheet" href="/guide-pages.css?v=20260923-links-2" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Финансовый помощник с ИИ: возможности и границы","description":"Что должен уметь финансовый помощник с ИИ и какие решения остаются за пользователем","datePublished":"2026-09-03","dateModified":"2026-09-23","inLanguage":"ru-RU","mainEntityOfPage":"https://moimani.ai/finansovyi-pomoshchnik","author":{"@type":"Organization","name":"Команда mani","url":"https://moimani.ai/"},"image":"https://moimani.ai/og-image-v6.jpg","publisher":{"@type":"Organization","name":"mani","url":"https://moimani.ai/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Что умеет ИИ помощник Мани для личных финансов","description":"Мани объединяет счета, операции и кэшбэк подключённых банков. В чате можно найти причину роста расходов, разобрать чек или выписку и проверить ближайшие платежи","datePublished":"2026-09-03","dateModified":"2026-12-11","inLanguage":"ru-RU","mainEntityOfPage":{"@type":"WebPage","@id":"https://moimani.ai/finansovyi-pomoshchnik"},"author":{"@type":"Organization","name":"Команда mani","url":"https://moimani.ai/"},"image":"https://moimani.ai/og-image-v6.jpg","publisher":{"@type":"Organization","name":"mani","url":"https://moimani.ai/"},"about":{"@id":"https://moimani.ai/#app"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://moimani.ai/"},{"@type":"ListItem","position":2,"name":"Гайды","item":"https://moimani.ai/guides"},{"@type":"ListItem","position":3,"name":"Финансовый помощник с ИИ","item":"https://moimani.ai/finansovyi-pomoshchnik"}]}</script>
   <link rel="stylesheet" href="/release-readiness.css?v=20260918-1" />
 <link rel="stylesheet" href="/launch-20261027.css?v=20261020-1" />
 <link rel="stylesheet" href="/clarity-shell.css?v=20261106-1" />
 <link rel="stylesheet" href="/site-footer.css?v=20261106-air-1" />
+<style>
+  #mani-start { scroll-margin-top: 6.5rem; }
+  .gp-jump { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-top: 1.15rem; }
+  .gp-jump a { text-underline-offset: .2em; }
+  #guide-phone-handoff { width: min(25rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); box-sizing: border-box; border: 1px solid #dfe4ea; border-radius: 22px; background: #fff; padding: 1.4rem; color: #141c28; }
+  #guide-phone-handoff::backdrop { background: rgb(17 26 39 / .57); }
+  #guide-phone-handoff h2 { margin: 0 0 .45rem; font-size: 1.4rem; }
+  #guide-phone-handoff p { margin: 0 0 .8rem; }
+  #guide-phone-handoff p:empty { display: none; }
+  #guide-phone-handoff img:not([hidden]) { display: block; height: auto; margin: 0 auto .8rem; max-width: 100%; }
+  #guide-phone-handoff input { display: block; width: 100%; box-sizing: border-box; padding: .55rem; margin-bottom: .8rem; color: inherit; background: #f5f7fa; border: 1px solid #cbd4df; border-radius: 8px; }
+  .guide-handoff-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  .guide-handoff-actions form { margin: 0; }
+  .guide-handoff-actions form button { min-height: 44px; padding: .4rem .8rem; border: 1px solid #cbd4df; border-radius: 10px; background: #f5f7fa; color: inherit; font: inherit; }
+</style>
 </head>
 <body class="nm-page nm-secondary-page gp-site-page">
   <header class="header nm-header"><a class="logo nm-logo" href="/" aria-label="mani, на главную"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><nav class="nav nm-nav" aria-label="Основная навигация"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a></nav><a class="nm-button nm-button-primary nm-header-cta" href="https://webapp.moimani.ai/" data-product-cta data-early-access="header">Открыть Мани</a><button class="menu nm-menu" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button></header>
@@ -21,24 +52,69 @@
   <main class="gp-page">
 <p class="gp-launch-note" data-launch-state role="status">Веб версия уже доступна</p>
     <nav class="gp-breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/guides">Гайды</a><span aria-hidden="true">/</span><span>Финансовый помощник с ИИ</span></nav>
-    <section class="gp-hero gp-glass"><div><p class="gp-kicker">ИИ и личные финансы</p><h1>Помощник, который <span>объясняет, а не командует</span></h1><p class="gp-lead">Полезный финансовый ИИ не обещает магически сделать тебя богаче, он сокращает путь от десятков операций до одного понятного сигнала</p></div><aside class="gp-hero-note"><strong>Нормальная граница</strong><p>ИИ находит закономерность и объясняет её, человек проверяет контекст и принимает решение</p></aside></section>
+    <section class="gp-hero gp-glass">
+      <div>
+        <p class="gp-kicker">ИИ и личные финансы</p>
+        <h1>ИИ помощник <span>для личных финансов</span></h1>
+        <p class="gp-lead">Мани собирает счета, операции и ближайшие платежи подключённых банков. Когда итог вырос и непонятно почему, спроси в чате о конкретных покупках и сравни ответ с операциями. Вопрос можно надиктовать или приложить к нему фото, чек либо документ</p>
+      </div>
+      <aside class="gp-hero-note"><strong>Один вопрос на пробу</strong><p>«На что я потратил больше всего за прошлый месяц? Покажи суммы и покупки»</p></aside>
+    </section>
     <p class="release-editorial">Команда mani · Обновлено 23 сентября 2026 · 3 минуты на чтение</p><div class="gp-layout"><div class="gp-content">
-      <section class="gp-section gp-glass"><h2>Какие задачи можно <span>поручить помощнику</span></h2><div class="gp-grid"><article class="gp-card"><b>Собирает картину</b><p>Объединяет счета, операции и ближайшие платежи в одном контексте</p></article><article class="gp-card"><b>Ищет изменения</b><p>Замечает повторы, необычный рост и отклонения от привычного поведения</p></article><article class="gp-card"><b>Объясняет сигнал</b><p>Показывает возможную причину и место, которое стоит проверить</p></article></div></section>
-      <section class="gp-section gp-glass"><h2>Чего хороший помощник <span>не должен делать</span></h2><ul class="gp-checklist"><li>Пугать каждой тратой и заставлять чувствовать вину</li><li>Выдавать общий совет без объяснения, на каких данных он основан</li><li>Принимать финансовые решения вместо пользователя</li><li>Получать возможность переводить деньги или менять настройки банковского счёта</li><li>Скрывать ограничения анализа и делать вид, что контекст всегда понятен идеально</li></ul></section>
-      <section class="gp-section gp-glass"><h2>Как этот принцип <span>реализован в mani</span></h2><p>Веб версия Мани уже доступна на смартфоне. Уже доступны счета и операции, ближайшие платежи и чат с Мани. Полнота данных зависит от банка и истории</p><p>Ты можешь выбрать стиль общения: спокойный Мотиватор или резкий Весельчак. Меняется подача, но не смысл сигнала и не границы доступа к данным</p><p>Подробнее о подключении банков и ограничениях приложения можно прочитать на странице <a href="/bezopasnost">безопасности mani</a></p></section>
-      <section class="gp-section gp-glass"><h2>Хорошая подсказка <span>помогает проверить, а не командует</span></h2><p class="release-editorial">Условный пример вопроса, не результат анализа твоих данных</p><div class="release-example"><p><strong>Что видно в операциях:</strong> доставка за сопоставимый период обошлась на 2 140 ₽ дороже</p><p><strong>Чего модель может не знать:</strong> ты заказывал на компанию, часть денег вернули друзья или изменились цены</p><p><strong>Полезный следующий шаг:</strong> посмотреть заказы и отделить разовые покупки от повторяющейся привычки. Решение о расходах остаётся за тобой</p></div><p>Чат работает с доступными сведениями кабинета, а полноту источников и точность ответов продолжаем улучшать</p></section>
-      <section class="gp-section gp-glass"><h2>Как проверить подсказку <span>за три вопроса</span></h2><ul class="gp-checklist"><li>Какие операции и даты стоят за выводом? Без периода сравнения фраза «расходы выросли» мало что объясняет</li><li>Что могло выпасть из данных? Возврат, наличные, покупка на компанию или счёт, который не подключён</li><li>Можно ли открыть исходные операции и проверить вывод? Уверенный тон не заменяет проверку</li></ul><p>Если помощник не видит контекст, корректный ответ может быть «данных недостаточно». Это полезнее, чем убедительная догадка, замаскированная под факт</p></section>
-      <section class="gp-section gp-glass"><h2>Что можно сделать <span>уже сегодня</span></h2><p>Для простого расчёта нейросеть не нужна. <a href="/poisk-podpisok#calculator">Посчитай стоимость подписок за год</a> или <a href="/byudzhet-do-zarplaty#calculator">распредели остаток до зарплаты</a> в бесплатных инструментах на сайте</p><p>Суммы вводишь сам, подключения банка нет. Это отдельные калькуляторы, а не демонстрация будущей умной модели mani</p></section>
-    </div><aside class="gp-side"><section class="gp-cta gp-glass"><h2>Помоги сделать mani полезнее</h2><p>Веб версия Мани уже доступна на смартфоне. Проверь доступные счета и операции, а затем задай вопрос Мани в чате</p><p><strong>Для первых 1000 пользователей 0 ₽/мес навсегда</strong></p><p>Помоги нам улучшить mani: <a href="/#contacts">присылай предложения, ошибки и отзывы</a></p><a class="gp-button" href="https://webapp.moimani.ai/" data-product-cta>Открыть Мани</a></section><section class="gp-related gp-glass"><h2>По теме</h2><nav><a href="/kontrol-rashodov">Как увидеть рост расходов</a><a href="/poisk-podpisok">Как найти забытые подписки</a><a href="/faq">Частые вопросы о mani</a></nav></section></aside></div>
+  <section class="gp-section gp-glass" id="vozmozhnosti">
+    <h2>Что Мани <span>умеет сейчас</span></h2>
+    <p>Веб версия работает в браузере на iPhone и Android. На экране «Финансы» видны доступные счета, доходы и расходы за месяц, история покупок и предстоящие платежи. Чат помогает разобрать эти данные или разобраться в документе, который ты приложишь к вопросу</p>
+    <div class="gp-grid">
+      <article class="gp-card"><b>Собрать деньги в одну картину</b><p>Посмотри остатки и историю операций нескольких подключённых банков</p><a href="/obiedinit-scheta" data-growth-handoff>Счета разных банков</a></article>
+      <article class="gp-card"><b>Выбрать карту у кассы</b><p>Сравни действующие ставки за нужную категорию, если банки передали данные</p><a href="/keshbek-po-kartam" data-growth-handoff>Пример сравнения кэшбэка</a></article>
+      <article class="gp-card"><b>Разобрать покупку или выписку</b><p>Найди операцию, открой доступный чек или приложи PDF к вопросу в чате</p><a href="/razbor-bankovskoy-vypiski" data-growth-handoff>Разбор выписки по шагам</a></article>
+    </div>
+    <p><a href="/dannye-v-mani#dostupnye-banki" data-growth-handoff>Какие банки и данные доступны</a></p>
+  </section>
+  <section class="gp-section gp-glass" id="chto-sprosit">
+    <h2>Что можно <span>спросить у Мани</span></h2>
+    <ul class="gp-checklist">
+      <li>«Сравни мои траты на доставку за октябрь и ноябрь. Какие заказы объясняют разницу?»</li>
+      <li>«Покажи ближайшие платежи и отметь те, по которым нужно сверить дату»</li>
+      <li>«Что вошло в эту сумму? Прикладываю чек. Выдели самые дорогие позиции»</li>
+    </ul>
+    <p><a href="/voprosy-mani" data-growth-handoff>Ещё семь вопросов для начала</a></p>
+  </section>
+  <section class="gp-section gp-glass" id="primer-razbora">
+    <h2>Пример разбора <span>одной категории</span></h2>
+    <div class="release-example">
+      <p>Допустим, за два полных месяца в одной валюте на доставку ушло 5&nbsp;900&nbsp;₽ и 8&nbsp;040&nbsp;₽. Вторая сумма больше на 2&nbsp;140&nbsp;₽</p>
+      <p>Вместо вопроса «Почему всё подорожало?» попроси показать число заказов и самые крупные списания по каждому месяцу. Так станет видно, выросла ли цена одной покупки или заказов просто было больше</p>
+    </div>
+    <p>Суммы условные. Если в ответе ИИ учёл не все счета или принял возврат за покупку, открой исходные операции и уточни вопрос</p>
+  </section>
+  <section class="gp-section gp-glass">
+    <h2>С чего начать <span>без подключения банка</span></h2>
+    <p>Напиши в чат свой вопрос или приложи обезличенный пример, например список регулярных платежей. Для вопроса по своим операциям понадобится история подключённых счетов за нужный период</p>
+    <p>Если нужен только расчёт, <a href="/poisk-podpisok#calculator" data-guide-related>посчитай подписки за год</a> или <a href="/byudzhet-do-zarplaty#calculator" data-guide-related>распредели деньги до зарплаты</a>. Калькуляторы работают на сайте без входа</p>
+  </section>
+</div><aside class="gp-side"><section class="gp-cta gp-glass" id="mani-start"><h2>Задай первый вопрос Мани</h2><p>При первом входе подтверди почту кодом. Чат откроется после входа. Для пробы спроси, как сравнить траты за два месяца и какие покупки смотреть первыми</p><p><strong>Для первых 1000 пользователей 0 ₽/мес навсегда</strong></p><a class="gp-button" href="https://webapp.moimani.ai/?view=assistant" data-product-cta data-guide-start="assistant" data-early-access="finance_ai_first_question" data-web-cta-label="Открыть чат Мани">Открыть чат Мани</a></section><section class="gp-related gp-glass"><h2>По теме</h2><nav><a href="/razbor-bankovskoy-vypiski" data-growth-handoff>Как разобрать расходы по банковской выписке</a><a href="/obiedinit-scheta" data-growth-handoff>Как объединить счета разных банков</a><a href="/kontrol-rashodov">Как увидеть рост расходов</a><a href="/poisk-podpisok">Как найти забытые подписки</a><a href="/faq">Частые вопросы о mani</a></nav></section></aside></div>
   </main>
   <footer class="nm-footer" id="site-footer">
       <div class="nm-container nm-footer-grid">
         <div class="nm-footer-brand"><a href="/#top" aria-label="mani, наверх"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><p>mani. Финансовый радар с характером</p></div>
         <nav aria-label="Навигация в подвале"><a href="/#about">О приложении</a><a href="/#features">Возможности</a><a href="/#security">Безопасность</a><a href="/#contacts">Контакты</a><a href="/guides">Гайды</a><a href="/faq">FAQ</a></nav>
-        <nav aria-label="Юридические документы"><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
+        <nav aria-label="Юридические документы"><a href="/terms">Пользовательское соглашение</a><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
         <p class="nm-copyright">© 2026 mani</p>
       </div>
     </footer>
-  <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3681438;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript><script src="/analytics-client.js?v=20260918-release-1"></script><script src="/product-config.js?v=20261106-clarity"></script><script src="/product-status.js?v=20261106-clarity"></script><script src="/page-analytics.js?v=20260918-release-1"></script><script>const menu=document.querySelector('.nm-menu'),nav=document.querySelector('.nm-mobile-menu');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)});</script>
+  <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3681438;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript><script src="/analytics-client.js?v=ac27e1d875bd"></script><script src="/product-config.js?v=20261106-clarity"></script><script src="/assets/landing-people-v1/product-status-growth-20261130.js"></script><script src="/assets/landing-people-v1/guide-page-analytics-20261211.js"></script><script>const menu=document.querySelector('.nm-menu'),nav=document.querySelector('.nm-mobile-menu');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)});</script>
+<dialog id="guide-phone-handoff" aria-labelledby="guide-handoff-title">
+  <h2 id="guide-handoff-title">Продолжи на телефоне</h2>
+  <p>Наведи камеру на QR. Откроется нужный шаг этого гайда</p>
+  <img alt="QR для продолжения в Мани" width="224" height="224" hidden>
+  <input type="text" readonly aria-label="Ссылка для телефона">
+  <div class="guide-handoff-actions">
+    <button class="gp-button" type="button" data-handoff-copy>Скопировать ссылку</button>
+    <form method="dialog"><button type="submit" autofocus>Закрыть</button></form>
+  </div>
+  <p role="status" aria-live="polite"></p>
+</dialog>
+<script src="/assets/landing-people-v1/guide-handoff-20261211.js"></script>
 </body>
 </html>

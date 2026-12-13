@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script data-mani-early-handoff>
+      document.addEventListener("click", function (event) {
+        try {
+          const link = event.target?.closest?.("a[data-product-cta]");
+          if (!link || link.getAttribute("aria-disabled") === "true") return;
+          const url = new URL(link.href);
+          if (url.origin !== "https://webapp.moimani.ai" || url.username || url.password) return;
+          const current = new URL(location.href).searchParams;
+          for (const key of ["source", "medium", "campaign", "content", "term"]) {
+            const value = current.get(`utm_${key}`);
+            if (value) url.searchParams.set(`utm_${key}`, value.replace(/[\r\n\t]/g, " ").slice(0, 100));
+          }
+          link.href = url.href;
+        } catch {}
+      }, true);
+    </script>
+  <title>Как разобрать банковскую выписку в PDF и посчитать расходы | Мани</title>
+  <meta name="description" content="Отдели покупки от переводов и возвратов, посчитай итог по категориям и проверь, какие строки его сформировали. Пример разбора выписки с ИИ" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://moimani.ai/razbor-bankovskoy-vypiski" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="mani" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:url" content="https://moimani.ai/razbor-bankovskoy-vypiski" />
+  <meta property="og:title" content="Как разобрать банковскую выписку в PDF и посчитать расходы" />
+  <meta property="og:description" content="Отдели покупки от переводов и возвратов, посчитай итог по категориям и проверь, какие строки его сформировали. Пример разбора выписки с ИИ" />
+  <meta property="og:image" content="https://moimani.ai/og-image-v6.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="mani, ИИ-помощник по личным финансам" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Как разобрать банковскую выписку в PDF и посчитать расходы" />
+  <meta name="twitter:description" content="Отдели покупки от переводов и возвратов, посчитай итог по категориям и проверь, какие строки его сформировали. Пример разбора выписки с ИИ" />
+  <meta name="twitter:image" content="https://moimani.ai/og-image-v6.jpg" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="preload" href="/assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/guide-base.min.css?v=20260923-1" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20260902-mobile-polish-1" />
+  <link rel="stylesheet" href="/secondary-pages-modern.css?v=20260903-unified-1" />
+<link rel="stylesheet" href="/guide-pages.css?v=20260923-links-2" />
+
+
+
+  <link rel="stylesheet" href="/release-readiness.css?v=20260918-1" />
+<link rel="stylesheet" href="/launch-20261027.css?v=20261020-1" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Как разобрать банковскую выписку в PDF и посчитать расходы","description":"Отдели покупки от переводов и возвратов, посчитай итог по категориям и проверь, какие строки его сформировали. Пример разбора выписки с ИИ","inLanguage":"ru-RU","datePublished":"2026-11-30","dateModified":"2026-12-11","author":{"@type":"Organization","name":"Команда mani","url":"https://moimani.ai/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://moimani.ai/razbor-bankovskoy-vypiski"},"image":"https://moimani.ai/og-image-v6.jpg","about":{"@id":"https://moimani.ai/#app"}}</script>
+<link rel="stylesheet" href="/clarity-shell.css?v=20261106-1" />
+<link rel="stylesheet" href="/site-footer.css?v=20261106-air-1" />
+<link rel="stylesheet" href="/assets/landing-people-v1/growth-20261130.css">
+<style>
+  #mani-start { scroll-margin-top: 6.5rem; }
+  .gp-jump { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-top: 1.15rem; }
+  .gp-jump a { text-underline-offset: .2em; }
+  #guide-phone-handoff { width: min(25rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); box-sizing: border-box; border: 1px solid #dfe4ea; border-radius: 22px; background: #fff; padding: 1.4rem; color: #141c28; }
+  #guide-phone-handoff::backdrop { background: rgb(17 26 39 / .57); }
+  #guide-phone-handoff h2 { margin: 0 0 .45rem; font-size: 1.4rem; }
+  #guide-phone-handoff p { margin: 0 0 .8rem; }
+  #guide-phone-handoff p:empty { display: none; }
+  #guide-phone-handoff img:not([hidden]) { display: block; height: auto; margin: 0 auto .8rem; max-width: 100%; }
+  #guide-phone-handoff input { display: block; width: 100%; box-sizing: border-box; padding: .55rem; margin-bottom: .8rem; color: inherit; background: #f5f7fa; border: 1px solid #cbd4df; border-radius: 8px; }
+  .guide-handoff-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  .guide-handoff-actions form { margin: 0; }
+  .guide-handoff-actions form button { min-height: 44px; padding: .4rem .8rem; border: 1px solid #cbd4df; border-radius: 10px; background: #f5f7fa; color: inherit; font: inherit; }
+</style>
+</head>
+<body class="nm-page nm-secondary-page gp-site-page">
+  <header class="header nm-header"><a class="logo nm-logo" href="/" aria-label="mani, на главную"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><nav class="nav nm-nav" aria-label="Основная навигация"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a></nav><a class="nm-button nm-button-primary nm-header-cta" href="https://webapp.moimani.ai/" data-product-cta data-early-access="header">Открыть Мани</a><button class="menu nm-menu" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button></header>
+<div class="mobile-menu-panel nm-mobile-menu" aria-hidden="true"><nav aria-label="Мобильное меню"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a><a href="/faq">Вопросы и ответы</a><a href="/#contacts">Связь с командой</a></nav><a class="nm-button nm-button-primary" href="https://webapp.moimani.ai/" data-product-cta data-early-access="mobile-menu">Открыть Мани</a></div>
+
+  <main class="gp-page"><nav class="gp-breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/guides">Гайды</a><span aria-hidden="true">/</span><span>Банковская выписка</span></nav><section class="gp-hero gp-glass"><div><h1>Как разобрать <span>банковскую выписку в PDF</span></h1><p class="gp-lead">Отдели покупки от переводов и возвратов, затем сравни траты по категориям. Вот пример расчёта и вопрос для разбора PDF в чате Мани</p></div></section><div class="gp-layout">
+  <article class="gp-section gp-glass gp-article-body">
+    <section>
+      <h2>Скачай историю операций за нужный период</h2>
+      <p>Выбери нужную карту или счёт в банке и скачай выписку с движением денег. Для сравнения возьми два полных месяца и одну валюту. Если пользуешься несколькими картами, проверь, по каким счетам есть строки за оба периода</p>
+      <p>Где искать документ в приложении банка: <a href="https://www.sberbank.ru/ru/person/help/statements_inquiry_faq">выписки и справки СберБанка</a> и <a href="https://www.tbank.ru/bank/help/debit-cards/tinkoff-black/get-statement/reference/">выписки и справки Т‑Банка</a></p>
+    </section>
+    <section>
+      <h2 id="pokupki-i-perevody">Отдели покупки от переводов и возвратов</h2>
+      <ul>
+        <li><strong>Покупки и услуги.</strong> Суммируй их по понятным категориям, например продукты, транспорт и подписки</li>
+        <li><strong>Переводы между своими счетами.</strong> Вынеси отдельно, чтобы не посчитать одно движение дважды</li>
+        <li><strong>Возвраты.</strong> Сверь их с исходной покупкой. Если возврат пришёл в другом месяце, отметь это отдельно</li>
+        <li><strong>Неясные строки.</strong> Без описания операции лучше оставить «уточнить» и свериться с банком</li>
+      </ul>
+      <p>Пример сверки за один период. В выписке покупка продуктов на 2&nbsp;400&nbsp;₽, перевод себе на 5&nbsp;000&nbsp;₽ и возврат 400&nbsp;₽ за часть этой покупки. После сверки расход на продукты 2&nbsp;000&nbsp;₽. Перевод себе в сумму не входит</p>
+    </section>
+    <section>
+      <h2>Сравни категории и проверь, из чего выросла сумма</h2>
+      <p>Учебный пример. В октябре на доставку ушло 1&nbsp;250 ₽, в ноябре 2&nbsp;140 ₽. Разница составляет 890 ₽. Дальше проверь число заказов и самые крупные списания. По одному итогу нельзя понять, было ли больше заказов или дороже стали сами покупки</p>
+      <p>Если расходы видны в Мани, открой «Деньги за месяц», выбери период и найди операции по сумме или продавцу. Для сравнения нескольких банков сначала <a href="/obiedinit-scheta" data-growth-handoff>проверь, какие счета и операции загрузились</a></p>
+    </section>
+    <section>
+      <h2>Что спросить у ИИ по выписке в PDF</h2>
+      <p>Для разового разбора можно приложить документ в чате Мани. Перед загрузкой убери ФИО, номера счетов и другие сведения, которые не нужны для вопроса. Оставь даты, назначения операций, валюту и суммы</p>
+      <p>Пример запроса: «Сгруппируй видимые покупки по категориям. Покажи сумму в каждой, отдельно отметь переводы и возвраты. Если назначение непонятно, оставь строку без категории»</p>
+      <p>Сверь результат с исходной выпиской. Чат помогает разобрать видимые строки. Подключение банка и загрузка истории работают отдельно</p>
+    </section>
+  </article>
+  <aside class="gp-side">
+    <section class="gp-cta gp-glass" id="mani-start"><h2>Разбери выписку с Мани</h2><p>Подтверди почту, если открываешь Мани впервые. В чате приложи PDF без лишних личных данных и попроси отдельно показать покупки, переводы и возвраты</p><a class="gp-button" href="https://webapp.moimani.ai/?view=assistant" data-product-cta data-guide-start="assistant" data-early-access="statement_guide" data-web-cta-label="Открыть чат для выписки">Открыть чат для выписки</a></section>
+    <section class="gp-related gp-glass">
+      <h2>По теме</h2>
+      <nav><a href="/sravnit-rashody#calculator" data-growth-handoff>Сравнить расходы за два месяца</a>
+        <a href="/kontrol-rashodov" data-growth-handoff>Как понять, на что выросли расходы</a>
+        <a href="/voprosy-mani" data-growth-handoff>Что ещё спросить у Мани</a>
+        <a href="/pokupki-i-cheki" data-growth-handoff>Как найти покупку и посмотреть чек</a>
+      </nav>
+    </section>
+  </aside>
+</div></main>
+
+  <footer class="nm-footer" id="site-footer">
+      <div class="nm-container nm-footer-grid">
+        <div class="nm-footer-brand"><a href="/#top" aria-label="mani, наверх"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><p>mani. Финансовый радар с характером</p></div>
+        <nav aria-label="Навигация в подвале"><a href="/#about">О приложении</a><a href="/#features">Возможности</a><a href="/#security">Безопасность</a><a href="/#contacts">Контакты</a><a href="/guides">Гайды</a><a href="/faq">FAQ</a></nav>
+        <nav aria-label="Юридические документы"><a href="/terms">Пользовательское соглашение</a><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
+        <p class="nm-copyright">© 2026 mani</p>
+      </div>
+    </footer>
+  <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3681438;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript>
+  <script src="/analytics-client.js?v=ac27e1d875bd"></script><script src="/product-config.js?v=20261106-clarity"></script><script src="/assets/landing-people-v1/product-status-growth-20261130.js"></script><script src="/assets/landing-people-v1/guide-page-analytics-20261211.js"></script>
+  <script>const menu=document.querySelector('.nm-menu'),nav=document.querySelector('.nm-mobile-menu');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)});</script>
+<dialog id="guide-phone-handoff" aria-labelledby="guide-handoff-title">
+  <h2 id="guide-handoff-title">Продолжи на телефоне</h2>
+  <p>Наведи камеру на QR. Откроется нужный шаг этого гайда</p>
+  <img alt="QR для продолжения в Мани" width="224" height="224" hidden>
+  <input type="text" readonly aria-label="Ссылка для телефона">
+  <div class="guide-handoff-actions">
+    <button class="gp-button" type="button" data-handoff-copy>Скопировать ссылку</button>
+    <form method="dialog"><button type="submit" autofocus>Закрыть</button></form>
+  </div>
+  <p role="status" aria-live="polite"></p>
+</dialog>
+<script src="/assets/landing-people-v1/guide-handoff-20261211.js"></script>
+</body>
+</html>
