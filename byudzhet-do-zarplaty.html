@@ -2,18 +2,50 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Калькулятор бюджета до зарплаты: сколько тратить в день | mani</title>
-  <meta name="description" content="Рассчитай бюджет до зарплаты онлайн: остаток после обязательных платежей и резерва, ориентир на день и неделю. Бесплатно, без регистрации и передачи сумм" />
+    <script data-mani-early-handoff>
+      document.addEventListener("click", function (event) {
+        try {
+          const link = event.target?.closest?.("a[data-product-cta]");
+          if (!link || link.getAttribute("aria-disabled") === "true") return;
+          const url = new URL(link.href);
+          if (url.origin !== "https://webapp.moimani.ai" || url.username || url.password) return;
+          const current = new URL(location.href).searchParams;
+          for (const key of ["source", "medium", "campaign", "content", "term"]) {
+            const value = current.get(`utm_${key}`);
+            if (value) url.searchParams.set(`utm_${key}`, value.replace(/[\r\n\t]/g, " ").slice(0, 100));
+          }
+          link.href = url.href;
+        } catch {}
+      }, true);
+    </script>
+  <title>Калькулятор бюджета до зарплаты | Мани</title>
+  <meta name="description" content="Сколько тратить в день, если до зарплаты 9 дней? Из 16 650 ₽ после резерва в 3 000 ₽ получится 1 516,66 ₽ в день. Рассчитай свой лимит без регистрации" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" /><link rel="canonical" href="https://moimani.ai/byudzhet-do-zarplaty" />
-  <meta property="og:type" content="article" /><meta property="og:site_name" content="mani" /><meta property="og:locale" content="ru_RU" /><meta property="og:url" content="https://moimani.ai/byudzhet-do-zarplaty" /><meta property="og:title" content="Калькулятор бюджета до зарплаты: сколько тратить в день" /><meta property="og:description" content="Посчитай остаток после платежей и резерва, получи ориентир на день. Бесплатно и без регистрации" /><meta property="og:image" content="https://moimani.ai/og-image-v6.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="mani помогает планировать расходы до зарплаты" />
-  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Калькулятор бюджета до зарплаты: сколько тратить в день" /><meta name="twitter:description" content="Посчитай остаток после платежей и резерва, получи ориентир на день. Бесплатно и без регистрации" /><meta name="twitter:image" content="https://moimani.ai/og-image-v6.jpg" />
+  <meta property="og:type" content="article" /><meta property="og:site_name" content="mani" /><meta property="og:locale" content="ru_RU" /><meta property="og:url" content="https://moimani.ai/byudzhet-do-zarplaty" /><meta property="og:title" content="Калькулятор бюджета до зарплаты" /><meta property="og:description" content="Сколько тратить в день, если до зарплаты 9 дней? Из 16 650 ₽ после резерва в 3 000 ₽ получится 1 516,66 ₽ в день. Рассчитай свой лимит без регистрации" /><meta property="og:image" content="https://moimani.ai/og-image-v6.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="mani помогает планировать расходы до зарплаты" />
+  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Калькулятор бюджета до зарплаты" /><meta name="twitter:description" content="Сколько тратить в день, если до зарплаты 9 дней? Из 16 650 ₽ после резерва в 3 000 ₽ получится 1 516,66 ₽ в день. Рассчитай свой лимит без регистрации" /><meta name="twitter:image" content="https://moimani.ai/og-image-v6.jpg" />
 <link rel="icon" href="/assets/favicon.png" /><link rel="preload" href="/assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin /><link rel="stylesheet" href="/guide-base.min.css?v=20260923-1" /><link rel="stylesheet" href="/site-chrome.css?v=20260902-mobile-polish-1" /><link rel="stylesheet" href="/secondary-pages-modern.css?v=20260903-unified-1" /><link rel="stylesheet" href="/guide-pages.css?v=20260923-links-2" /><link rel="stylesheet" href="/release-readiness.css?v=20260919-1" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Калькулятор бюджета до зарплаты: сколько тратить в день","description":"Расчёт бюджета до зарплаты с учётом обязательных платежей и резерва","datePublished":"2026-09-19","dateModified":"2026-09-23","inLanguage":"ru-RU","mainEntityOfPage":"https://moimani.ai/byudzhet-do-zarplaty","author":{"@type":"Organization","name":"Команда mani","url":"https://moimani.ai/"},"image":"https://moimani.ai/og-image-v6.jpg","publisher":{"@type":"Organization","name":"mani","url":"https://moimani.ai/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Сколько можно тратить в день до зарплаты","description":"Сколько тратить в день, если до зарплаты 9 дней? Из 16 650 ₽ после резерва в 3 000 ₽ получится 1 516,66 ₽ в день. Рассчитай свой лимит без регистрации","datePublished":"2026-09-19","dateModified":"2026-12-14","inLanguage":"ru-RU","mainEntityOfPage":"https://moimani.ai/byudzhet-do-zarplaty","author":{"@type":"Organization","name":"Команда mani","url":"https://moimani.ai/"},"image":"https://moimani.ai/og-image-v6.jpg","publisher":{"@type":"Organization","name":"mani","url":"https://moimani.ai/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://moimani.ai/"},{"@type":"ListItem","position":2,"name":"Гайды","item":"https://moimani.ai/guides"},{"@type":"ListItem","position":3,"name":"Бюджет до зарплаты","item":"https://moimani.ai/byudzhet-do-zarplaty"}]}</script>
   <link rel="stylesheet" href="/assets/budget-calculator/calculator.css?v=2" />
 <link rel="stylesheet" href="/launch-20261027.css?v=20261020-1" />
 <link rel="stylesheet" href="/clarity-shell.css?v=20261106-1" />
 <link rel="stylesheet" href="/site-footer.css?v=20261106-air-1" />
+
+<style>
+  #mani-start { scroll-margin-top: 6.5rem; }
+  .gp-jump { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-top: 1.15rem; }
+  .gp-jump a { text-underline-offset: .2em; }
+  #guide-phone-handoff { width: min(25rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); box-sizing: border-box; border: 1px solid #dfe4ea; border-radius: 22px; background: #fff; padding: 1.4rem; color: #141c28; }
+  #guide-phone-handoff::backdrop { background: rgb(17 26 39 / .57); }
+  #guide-phone-handoff h2 { margin: 0 0 .45rem; font-size: 1.4rem; }
+  #guide-phone-handoff p { margin: 0 0 .8rem; }
+  #guide-phone-handoff p:empty { display: none; }
+  #guide-phone-handoff img:not([hidden]) { display: block; height: auto; margin: 0 auto .8rem; max-width: 100%; }
+  #guide-phone-handoff input { display: block; width: 100%; box-sizing: border-box; padding: .55rem; margin-bottom: .8rem; color: inherit; background: #f5f7fa; border: 1px solid #cbd4df; border-radius: 8px; }
+  .guide-handoff-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  .guide-handoff-actions form { margin: 0; }
+  .guide-handoff-actions form button { min-height: 44px; padding: .4rem .8rem; border: 1px solid #cbd4df; border-radius: 10px; background: #f5f7fa; color: inherit; font: inherit; }
+</style>
 </head>
 <body class="nm-page nm-secondary-page gp-site-page">
   <header class="header nm-header"><a class="logo nm-logo" href="/" aria-label="mani, на главную"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><nav class="nav nm-nav" aria-label="Основная навигация"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a></nav><a class="nm-button nm-button-primary nm-header-cta" href="https://webapp.moimani.ai/" data-product-cta data-early-access="header">Открыть Мани</a><button class="menu nm-menu" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button></header>
@@ -21,9 +53,9 @@
   <main class="gp-page">
 <p class="gp-launch-note" data-launch-state role="status">Веб версия уже доступна</p>
     <nav class="gp-breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/guides">Гайды</a><span aria-hidden="true">/</span><span>Бюджет до зарплаты</span></nav>
-    <section class="gp-hero gp-glass"><div><p class="gp-kicker">План до зарплаты</p><h1>Бюджет до зарплаты <span>с понятным ориентиром на день</span></h1><p class="gp-lead">План нужен не для того, чтобы запретить себе всё. Он помогает понять, сколько можно потратить сейчас и какие платежи нельзя забыть</p></div><aside class="gp-hero-note"><strong>Считай от фактов</strong><p>Начни с дней до дохода, обязательных списаний и реально доступного остатка, а не с идеального бюджета</p></aside></section>
+    <section class="gp-hero gp-glass"><div><p class="gp-kicker">План до зарплаты</p><h1>Сколько можно тратить <span>в день до зарплаты</span></h1><p class="gp-lead">Вычти из остатка обязательные платежи и резерв. Раздели оставшуюся сумму на число дней до зарплаты. Калькулятор без регистрации покажет, сколько можно потратить сегодня и за ближайшие семь дней</p></div><aside class="gp-hero-note"><strong>Например, до зарплаты 9&nbsp;дней</strong><p>После платежей осталось 16&nbsp;650&nbsp;₽. Оставь 3&nbsp;000&nbsp;₽ про запас. На 9&nbsp;дней есть 13&nbsp;650&nbsp;₽, по 1&nbsp;516,66&nbsp;₽ в день</p></aside></section>
     <section class="gp-section gp-glass" id="calculator" aria-labelledby="budget-title">
-      <h2 id="budget-title">Сколько можно тратить <span>до зарплаты</span></h2>
+      <h2 id="budget-title">Рассчитай свой <span>дневной лимит</span></h2>
       <p>Вычтем обязательные платежи и резерв из доступных денег, затем разделим остаток на дни до следующего дохода. Бесплатно и без регистрации</p>
       <form id="budget-form" class="budget-form ym-disable-keys" autocomplete="off">
         <fieldset id="budget-fields" disabled>
@@ -45,29 +77,42 @@
         <p id="budget-formula" class="ym-hide-content"></p>
         <p id="budget-explanation"></p>
         <p>Это арифметический ориентир по твоим данным, а не гарантия достаточности бюджета. Учитывай еду, транспорт и нерегулярные покупки, обновляй расчёт после изменений</p>
-        <p>Расчёт дал ориентир. Познакомься с mani: первая версия объединяет счета и операции, более глубокий анализ готовим в следующих обновлениях</p>
-        <a class="gp-button" href="https://webapp.moimani.ai/" data-product-cta>Открыть Мани</a>
+        <p>Спроси Мани, как сверить дневной лимит с обычными покупками за неделю. Добавь свой лимит в вопрос, если хочешь обсудить конкретную сумму</p>
+        <a class="gp-button" href="https://webapp.moimani.ai/?view=assistant" data-product-cta data-guide-start="assistant" data-early-access="budget_result_first_question" data-web-cta-label="Обсудить лимит с Мани">Обсудить лимит с Мани</a>
         <button type="button" id="budget-share">Поделиться калькулятором</button>
         <p id="budget-share-status" role="status"></p>
       </section>
       <noscript><p>Для интерактивного расчёта включи JavaScript. Или используй формулу ниже: (доступные деньги − платежи − резерв) / дни до дохода</p></noscript>
     </section>
-    <p class="release-editorial">Команда mani · Обновлено 23 сентября 2026 · 4 минуты на чтение</p><div class="gp-layout"><div class="gp-content">
+    <p class="release-editorial">Команда mani · Обновлено 14 декабря 2026 · 4 минуты на чтение</p><div class="gp-layout"><div class="gp-content">
       <section class="gp-section gp-glass"><h2>Сначала отдели обязательное <span>от свободного</span></h2><p>Свободный остаток не равен балансу на карте. Из него ещё могут уйти аренда, связь, кредит, подписки и другие платежи до следующей зарплаты</p><div class="gp-grid"><article class="gp-card"><b>Обязательные платежи</b><p>То, что нельзя забыть и обычно имеет понятную дату</p></article><article class="gp-card"><b>Повседневные расходы</b><p>Еда, транспорт и покупки, которые можно распределить по дням</p></article><article class="gp-card"><b>Небольшой резерв</b><p>Запас на неожиданную поездку, лекарство или срочную замену</p></article></div></section>
       <section class="gp-section gp-glass"><h2>Быстрая формула <span>на сегодня</span></h2><ul class="gp-checklist"><li>Посчитай дни до следующего дохода</li><li>Вычти обязательные платежи с подтверждёнными датами</li><li>Оставь небольшой резерв, который не планируешь тратить</li><li>Раздели оставшуюся сумму на количество дней</li><li>Проверь план через несколько дней и поправь его по фактам</li></ul></section>
-      <section class="gp-section gp-glass"><h2>Учебный пример: осталось <span>9 дней</span></h2><p class="release-editorial">Пример условный, суммы не относятся к данным пользователя</p><div class="release-example"><p>После обязательных платежей осталось 16 650 ₽ и 9 дней до зарплаты</p><p>Если оставить 3 000 ₽ в резерве, на повседневные расходы остаётся 13 650 ₽, то есть 1 516 ₽ в день</p><p><strong>Важно:</strong> это ориентир, а не запрет. Если появился крупный разовый расход, пересчитай план и не делай вид, что его не было</p></div></section>
-      <section class="gp-section gp-glass"><h2>От расчёта бюджета <span>к общей картине</span></h2><p>Первая версия mani начинается с общей картины счетов и операций. В следующих обновлениях мы готовим более глубокий анализ, который сможет объяснять изменения и показывать, где стоит проверить расходы</p><p>Решение всё равно остаётся за тобой: приложение помогает быстрее увидеть контекст, но не командует деньгами</p></section>
-    </div><aside class="gp-side"><section class="gp-cta gp-glass"><h2>Попробуй mani после расчёта</h2><p>Калькулятор дал ориентир. В публичном тестировании веб-версии mani начни с общей картины счетов и операций</p><p><strong>Для первых 1000 пользователей 0 ₽/мес навсегда</strong></p><p>Помоги нам улучшить mani: <a href="/#contacts">присылай предложения, ошибки и отзывы</a></p><a class="gp-button" href="https://webapp.moimani.ai/" data-product-cta>Открыть Мани</a></section><section class="gp-related gp-glass"><h2>По теме</h2><nav><a href="/kontrol-rashodov">Как увидеть рост расходов</a><a href="/obiedinit-scheta">Все счета в одной картине</a><a href="/poisk-podpisok#calculator">Посчитать расходы на подписки</a></nav></section></aside></div>
+      <section class="gp-section gp-glass"><h2>Что будет, если сегодня <span>потратить больше?</span></h2><div class="release-example"><p>Вернёмся к примеру с 13&nbsp;650&nbsp;₽ на 9&nbsp;дней. В первый день за продукты и такси ты отдал 2&nbsp;450&nbsp;₽</p><p>Осталось 11&nbsp;200&nbsp;₽ на 8&nbsp;дней. Новый лимит составляет <strong>1&nbsp;400&nbsp;₽ в день</strong></p><p>Если платил с двух карт, сначала проверь, <a href="/dve-karty-na-odin-schet" data-growth-handoff>общий ли у них баланс</a>. Деньги на одном счёте нужно учесть только один раз</p></div></section>
+      <section class="gp-section gp-glass"><h2>От расчёта бюджета <span>к общей картине</span></h2><p>С лимитом на день можно открыть «Деньги за месяц» в Мани и сверить его с обычными покупками. В чате спроси, какие категории стоит проверить сначала</p><p>Решение всё равно остаётся за тобой: приложение помогает быстрее увидеть контекст, но не командует деньгами</p></section>
+    </div><aside class="gp-side"><section class="gp-cta gp-glass" id="mani-start"><h2>Проверь дневной лимит с Мани</h2><p>Подтверди почту кодом из письма, если открываешь Мани впервые. Затем задай вопрос в чате</p><p>«Как сверить дневной лимит с расходами за неделю? С чего начать?»</p><p><strong>Для первых 1000 пользователей 0&nbsp;₽/мес навсегда</strong></p><p><a href="/#contacts">Сообщи об ошибке или предложи улучшение</a></p><a class="gp-button" href="https://webapp.moimani.ai/?view=assistant" data-product-cta data-guide-start="assistant" data-early-access="budget_guide_first_question" data-web-cta-label="Обсудить лимит с Мани">Обсудить лимит с Мани</a></section><section class="gp-related gp-glass"><h2>По теме</h2><nav><a href="/sravnit-rashody#calculator" data-growth-handoff>Сравнить расходы за два месяца</a><a href="/kontrol-rashodov">Как увидеть рост расходов</a><a href="/obiedinit-scheta">Все счета в одной картине</a><a href="/poisk-podpisok#calculator">Посчитать расходы на подписки</a></nav></section></aside></div>
   </main>
   <footer class="nm-footer" id="site-footer">
       <div class="nm-container nm-footer-grid">
         <div class="nm-footer-brand"><a href="/#top" aria-label="mani, наверх"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><p>mani. Финансовый радар с характером</p></div>
         <nav aria-label="Навигация в подвале"><a href="/#about">О приложении</a><a href="/#features">Возможности</a><a href="/#security">Безопасность</a><a href="/#contacts">Контакты</a><a href="/guides">Гайды</a><a href="/faq">FAQ</a></nav>
-        <nav aria-label="Юридические документы"><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
+        <nav aria-label="Юридические документы"><a href="/terms">Пользовательское соглашение</a><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
         <p class="nm-copyright">© 2026 mani</p>
       </div>
     </footer>
-  <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3681438;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript><script src="/analytics-client.js?v=20260918-release-1"></script><script src="/product-config.js?v=20261106-clarity"></script><script src="/product-status.js?v=20261106-clarity"></script><script src="/page-analytics.js?v=20260918-release-1"></script><script>const menu=document.querySelector('.nm-menu'),nav=document.querySelector('.nm-mobile-menu');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)});</script>
+  <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3681438;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript><script src="/analytics-client.js?v=ac27e1d875bd"></script><script src="/product-config.js?v=20261106-clarity"></script><script src="/assets/landing-people-v1/product-status-growth-20261130.js"></script><script src="/assets/landing-people-v1/guide-page-analytics-20261211.js"></script><script>const menu=document.querySelector('.nm-menu'),nav=document.querySelector('.nm-mobile-menu');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)});</script>
   <script type="module" src="/assets/budget-calculator/calculator.js?v=1"></script>
+
+<dialog id="guide-phone-handoff" aria-labelledby="guide-handoff-title">
+  <h2 id="guide-handoff-title">Продолжи на телефоне</h2>
+  <p>Наведи камеру на QR. Откроется нужный шаг этого гайда</p>
+  <img alt="QR для продолжения в Мани" width="224" height="224" hidden>
+  <input type="text" readonly aria-label="Ссылка для телефона">
+  <div class="guide-handoff-actions">
+    <button class="gp-button" type="button" data-handoff-copy>Скопировать ссылку</button>
+    <form method="dialog"><button type="submit" autofocus>Закрыть</button></form>
+  </div>
+  <p role="status" aria-live="polite"></p>
+</dialog>
+<script src="/assets/landing-people-v1/guide-handoff-20261211.js"></script>
 </body>
 </html>

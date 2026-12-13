@@ -1,20 +1,25 @@
-# mani
+# Мани (mani)
 
-Russian-language personal finance application at https://moimani.ai/
+> Российский веб сервис для личных финансов. Мани собирает доступные счета, операции и кэшбэк подключённых банков, а в чате с ИИ можно разобраться, из чего сложились траты
 
-## Web application, updated 2026-11-06
+## Что доступно сейчас, обновлено 2026-12-14
 
-- The web application is available for smartphone users at https://webapp.moimani.ai/
-- The phone application is at https://webapp.moimani.ai/; desktop uses a QR handoff
-- Primary actions open the web app; store notifications remain a separate optional form
-- Available: Sber and T-Bank connections, account and transaction views, monthly summaries, upcoming payments, AI chat with photo and document attachments
-- AI responds to user requests using available data, may make mistakes and cannot transfer money
-- Bank/product coverage and saved history may be partial or stale; unknown values are not zero
-- Website examples are illustrative, not analysis of the visitor's personal data
-- Public store links are not supplied; the remaining waitlist is for store-release notifications
-- Launch offer: first 1000 application users, 0 RUB/month forever; later new users from 549 RUB/month
-- A waitlist position is not an application entitlement or an account
-- Feedback is requested, not an invented mandatory quota or referral condition
+- [Веб приложение](https://webapp.moimani.ai/) открывается на iPhone и Android в браузере. На компьютере сайт предлагает продолжить на телефоне по QR
+- [Счета и операции](https://moimani.ai/obiedinit-scheta) подключённых банков, общий остаток, доходы и расходы за месяц, поиск операций и предстоящие платежи
+- [Банки и данные](https://moimani.ai/dannye-v-mani#dostupnye-banki). В меню подключения есть Т‑Банк, СберБанк, Ozon Банк и ВБ Банк. Покрытие зависит от банка, типа счёта и статуса подключения
+- [Мой кешбэк](https://moimani.ai/keshbek-po-kartam#moi-keshbek) показывает доступные ставки подключённых банков по категориям. Начисление определяется условиями банка
+- [ИИ помощник](https://moimani.ai/finansovyi-pomoshchnik) помогает разобрать расходы, платежи и покупки по доступным данным. В чат можно отправить вопрос, продиктовать его или приложить фото или документ
+- [Товарные чеки](https://moimani.ai/pokupki-i-cheki) с позициями доступны для покупок, по которым загружен чек. [Разбор PDF](https://moimani.ai/razbor-bankovskoy-vypiski) можно начать без подключения банка
+- [Как сверить результат](https://moimani.ai/dannye-v-mani). История может быть неполной, а данные сохранёнными с предыдущей загрузки. У чата следует проверять суммы, периоды и исходные операции
+- [Безопасность](https://moimani.ai/bezopasnost). Переводы, платежи и управление счётом выполняются в банке
+- [Условия доступа](https://moimani.ai/#early-access). Первые 1000 пользователей приложения сохраняют доступ за 0 ₽/мес, для новых пользователей после первой тысячи заявлены тарифы от 549 ₽/мес. Список ожидания относится к уведомлению о выходе в магазинах
+
+## Гайды и калькуляторы
+
+- [Две карты на один счёт](https://moimani.ai/dve-karty-na-odin-schet). Как проверить общий баланс и не посчитать расходы дважды
+- [Калькулятор бюджета до зарплаты](https://moimani.ai/byudzhet-do-zarplaty#calculator). Расчёт дневного лимита по остатку, платежам и резерву
+- [Как отключить Яндекс Плюс и проверить отмену](https://moimani.ai/otmenit-yandex-plus)
+- [Как найти платные подписки и рассчитать сумму за год](https://moimani.ai/poisk-podpisok#calculator)
 
 ## Pages
 
@@ -29,7 +34,14 @@ Russian-language personal finance application at https://moimani.ai/
 - [Первый день с mani: от входа до полезного вопроса](https://moimani.ai/start-mani)
 - [Что спросить у финансового ИИ: 7 вопросов для mani](https://moimani.ai/voprosy-mani)
 - [Как проверить данные в mani и не перепутать остаток со свободными деньгами](https://moimani.ai/dannye-v-mani)
+- [Сравнение кэшбэка перед покупкой](https://moimani.ai/keshbek-po-kartam)
+- [Как выбрать приложение для учёта расходов](https://moimani.ai/prilozhenie-dlya-ucheta-rashodov)
+- [Как отключить Иви и проверить другие подписки](https://moimani.ai/otmenit-ivi)
 - [Guides](https://moimani.ai/guides)
+- [Compare spending by category across two months](https://moimani.ai/sravnit-rashody)
+- [How to analyse personal spending in a bank statement](https://moimani.ai/razbor-bankovskoy-vypiski)
+- [How to find a purchase and its receipt](https://moimani.ai/pokupki-i-cheki)
+- [Terms of service](https://moimani.ai/terms)
 - [Expense control](https://moimani.ai/kontrol-rashodov)
 - [Recurring payments](https://moimani.ai/poisk-podpisok)
 - [AI assistant explained](https://moimani.ai/finansovyi-pomoshchnik)

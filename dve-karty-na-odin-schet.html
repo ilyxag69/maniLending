@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script data-mani-early-handoff>
+      document.addEventListener("click", function (event) {
+        try {
+          const link = event.target?.closest?.("a[data-product-cta]");
+          if (!link || link.getAttribute("aria-disabled") === "true") return;
+          const url = new URL(link.href);
+          if (url.origin !== "https://webapp.moimani.ai" || url.username || url.password) return;
+          const current = new URL(location.href).searchParams;
+          for (const key of ["source", "medium", "campaign", "content", "term"]) {
+            const value = current.get(`utm_${key}`);
+            if (value) url.searchParams.set(`utm_${key}`, value.replace(/[\r\n\t]/g, " ").slice(0, 100));
+          }
+          link.href = url.href;
+        } catch {}
+      }, true);
+    </script>
+  <title>Можно ли привязать две карты к одному счёту? | Мани</title>
+  <meta name="description" content="Когда у двух карт один баланс, как проверить это в банке и посчитать расходы без дублей. Пример с пластиковой и виртуальной картами" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://moimani.ai/dve-karty-na-odin-schet" />
+  <meta property="og:type" content="article" /><meta property="og:site_name" content="mani" /><meta property="og:locale" content="ru_RU" /><meta property="og:url" content="https://moimani.ai/dve-karty-na-odin-schet" /><meta property="og:title" content="Можно ли привязать две карты к одному счёту?" /><meta property="og:description" content="Когда у двух карт один баланс, как проверить это в банке и посчитать расходы без дублей. Пример с пластиковой и виртуальной картами" /><meta property="og:image" content="https://moimani.ai/og-image-v6.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="mani собирает счета и операции в одной картине" />
+  <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Можно ли привязать две карты к одному счёту?" /><meta name="twitter:description" content="Когда у двух карт один баланс, как проверить это в банке и посчитать расходы без дублей. Пример с пластиковой и виртуальной картами" /><meta name="twitter:image" content="https://moimani.ai/og-image-v6.jpg" />
+<link rel="icon" href="/assets/favicon.png" /><link rel="preload" href="/assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin /><link rel="stylesheet" href="/guide-base.min.css?v=20260923-1" /><link rel="stylesheet" href="/site-chrome.css?v=20260902-mobile-polish-1" /><link rel="stylesheet" href="/secondary-pages-modern.css?v=20260903-unified-1" /><link rel="stylesheet" href="/guide-pages.css?v=20260923-links-2" /><link rel="stylesheet" href="/release-readiness.css?v=20260919-1" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Можно ли привязать две карты к одному счёту?","description":"Когда у двух карт один баланс, как проверить это в банке и посчитать расходы без дублей. Пример с пластиковой и виртуальной картами","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"ru-RU","mainEntityOfPage":{"@type":"WebPage","@id":"https://moimani.ai/dve-karty-na-odin-schet"},"author":{"@type":"Organization","name":"Команда mani","url":"https://moimani.ai/"},"image":"https://moimani.ai/og-image-v6.jpg","publisher":{"@type":"Organization","name":"mani","url":"https://moimani.ai/"},"about":{"@type":"Thing","name":"Дополнительная карта к банковскому счёту"},"mentions":{"@id":"https://moimani.ai/#app"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://moimani.ai/"},{"@type":"ListItem","position":2,"name":"Гайды","item":"https://moimani.ai/guides"},{"@type":"ListItem","position":3,"name":"Две карты на один счёт","item":"https://moimani.ai/dve-karty-na-odin-schet"}]}</script>
+<link rel="stylesheet" href="/launch-20261027.css?v=20261020-1" />
+<link rel="stylesheet" href="/clarity-shell.css?v=20261106-1" />
+<link rel="stylesheet" href="/site-footer.css?v=20261106-air-1" />
+
+<style>
+  #mani-start { scroll-margin-top: 6.5rem; }
+  .gp-jump { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-top: 1.15rem; }
+  .gp-jump a { text-underline-offset: .2em; }
+  #guide-phone-handoff { width: min(25rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); box-sizing: border-box; border: 1px solid #dfe4ea; border-radius: 22px; background: #fff; padding: 1.4rem; color: #141c28; }
+  #guide-phone-handoff::backdrop { background: rgb(17 26 39 / .57); }
+  #guide-phone-handoff h2 { margin: 0 0 .45rem; font-size: 1.4rem; }
+  #guide-phone-handoff p { margin: 0 0 .8rem; }
+  #guide-phone-handoff p:empty { display: none; }
+  #guide-phone-handoff img:not([hidden]) { display: block; height: auto; margin: 0 auto .8rem; max-width: 100%; }
+  #guide-phone-handoff input { display: block; width: 100%; box-sizing: border-box; padding: .55rem; margin-bottom: .8rem; color: inherit; background: #f5f7fa; border: 1px solid #cbd4df; border-radius: 8px; }
+  .guide-handoff-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  .guide-handoff-actions form { margin: 0; }
+  .guide-handoff-actions form button { min-height: 44px; padding: .4rem .8rem; border: 1px solid #cbd4df; border-radius: 10px; background: #f5f7fa; color: inherit; font: inherit; }
+</style>
+</head>
+<body class="nm-page nm-secondary-page gp-site-page">
+  <header class="header nm-header"><a class="logo nm-logo" href="/" aria-label="mani, на главную"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><nav class="nav nm-nav" aria-label="Основная навигация"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a></nav><a class="nm-button nm-button-primary nm-header-cta" href="https://webapp.moimani.ai/" data-product-cta data-early-access="header">Открыть Мани</a><button class="menu nm-menu" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button></header>
+<div class="mobile-menu-panel nm-mobile-menu" aria-hidden="true"><nav aria-label="Мобильное меню"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a><a href="/faq">Вопросы и ответы</a><a href="/#contacts">Связь с командой</a></nav><a class="nm-button nm-button-primary" href="https://webapp.moimani.ai/" data-product-cta data-early-access="mobile-menu">Открыть Мани</a></div>
+  <main class="gp-page">
+<p class="gp-launch-note" data-launch-state role="status">Веб версия уже доступна</p>
+    <nav class="gp-breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/guides">Гайды</a><span aria-hidden="true">/</span><span>Две карты на один счёт</span></nav>
+    <section class="gp-hero gp-glass"><div><p class="gp-kicker">Карты и счета</p><h1>Можно ли привязать две карты <span>к одному счёту?</span></h1><p class="gp-lead">Да, если банк выпускает дополнительную карту к твоему счёту. У карт могут быть разные номера и лимиты, а деньги общие. Покупка по любой из них уменьшает один и тот же остаток</p></div><aside class="gp-hero-note"><strong>На обеих картах видно 15&nbsp;000&nbsp;₽</strong><p>Если обе показывают деньги одного счёта, у тебя 15&nbsp;000&nbsp;₽. После покупки на 900&nbsp;₽ останется 14&nbsp;100&nbsp;₽ на счёте</p></aside></section>
+    <p class="release-editorial">Команда mani · 14 декабря 2026 · 2 минуты на чтение</p>
+    <div class="gp-layout"><div class="gp-content">
+    <section class="gp-section gp-glass" id="proverka"><h2>Как понять, <span>общий ли баланс</span></h2>
+    <p>Пластик лежит дома, а в интернете ты платишь виртуальной картой. В приложении банка обе показывают одинаковую сумму. Это подсказка, но совпадение сумм ещё ничего не доказывает</p>
+    <ol class="gp-checklist"><li>В приложении банка открой первую карту и найди реквизиты счёта</li><li>Сравни номер счёта в реквизитах обеих карт. Цифры на самих картах для этого не подходят</li><li>Если номера счетов совпадают, учитывай остаток один раз. Если отличаются, проверь каждую выписку отдельно</li></ol>
+    <p>Если реквизитов нет на экране, уточни в чате банка, с какого счёта списываются покупки по каждой карте</p></section>
+    <section class="gp-section gp-glass" id="vypusk"><h2>Как выпустить вторую карту <span>к тому же счёту</span></h2>
+    <p>Начни с нужного счёта в приложении банка. Найди выпуск дополнительной карты и перед подтверждением проверь, к какому счёту её привяжут, сколько стоит обслуживание и какие лимиты доступны</p>
+    <p>Например, в <a href="https://www.tbank.ru/bank/help/debit-cards/tinkoff-black/additional-options/virtual-card/">справке Т‑Банка о дополнительных картах</a> описаны и пластиковые, и виртуальные карты. Для общих покупок с близкими у банка есть и другой вариант, <a href="https://www.tbank.ru/bank/help/deposits/family-account/main/what-for/">совместный счёт</a>. Проверь, что каждый участник сможет видеть и делать</p>
+    <p>Если карты уже выпущены разными банками, добавление их в Мани не объединит счета. Мани помогает <a href="/obiedinit-scheta" data-growth-handoff>посмотреть деньги в разных банках на одном экране</a></p></section>
+    <section class="gp-section gp-glass" id="primer"><h2>Как посчитать траты <span>без двойного учёта</span></h2>
+    <div class="release-example"><p>Утром на счёте было 15&nbsp;000&nbsp;₽. В магазине ты заплатил пластиком 900&nbsp;₽, вечером виртуальной картой оплатил такси за 350&nbsp;₽</p><p><strong>За день потрачено 1&nbsp;250&nbsp;₽. Осталось 13&nbsp;750&nbsp;₽</strong></p></div>
+    <p>Если сложить расходы из выписки по счёту и обеих карточных историй, получится 2&nbsp;500&nbsp;₽. Деньги ушли один раз, просто каждая покупка попала в два списка</p>
+    <p>При сверке возьми одну выписку по счёту за день. Если похожие списания есть в самой выписке, сверь время, продавца и статус каждой операции. Две одинаковые суммы ещё не означают дубль</p>
+    <p>В Мани найди операции подключённого банка за этот день. Спроси в чате «Какие покупки вошли в расходы за вчера? Покажи суммы отдельно». Сравни ответ с выпиской и проверь дату обновления банка</p>
+    <p>Если до зарплаты пять дней и 3&nbsp;750&nbsp;₽ уйдёт на обязательные платежи, из оставшихся 13&nbsp;750&nbsp;₽ на каждый день приходится 2&nbsp;000&nbsp;₽. <a href="/byudzhet-do-zarplaty#calculator" data-growth-handoff>Рассчитай свой лимит до зарплаты</a></p></section>
+    </div><aside class="gp-side"><section class="gp-cta gp-glass" id="mani-start"><h2>Начни с одного банка</h2><p>Подтверди почту кодом из письма. После входа выбери доступный банк, подключи его и проверь, появились ли счета и операции</p><p>Выбери день, когда ты платил обеими картами, и сверь покупки с выпиской по счёту</p><p><strong>Для первых 1000 пользователей 0&nbsp;₽/мес навсегда</strong></p><p><a href="/#contacts">Сообщи об ошибке или предложи улучшение</a></p><a class="gp-button" href="https://webapp.moimani.ai/" data-product-cta data-guide-start="overview" data-early-access="shared_balance_overview" data-web-cta-label="Посмотреть счета в Мани">Посмотреть счета в Мани</a></section><section class="gp-related gp-glass"><h2>По теме</h2><nav><a href="/keshbek-po-kartam" data-growth-handoff>Как сравнить кэшбэк по картам</a><a href="/dannye-v-mani" data-growth-handoff>Что Мани знает о подключённых счетах</a><a href="/razbor-bankovskoy-vypiski" data-growth-handoff>Как сравнить данные по банковской выписке</a><a href="/bezopasnost">Как mani работает с данными</a><a href="/finansovyi-pomoshchnik" data-growth-handoff>Что спросить ИИ о расходах</a><a href="/kontrol-rashodov">Как увидеть рост расходов</a><a href="/support/bank-connection">Если банк не подключается</a></nav></section></aside></div>
+  </main>
+  <footer class="nm-footer" id="site-footer">
+      <div class="nm-container nm-footer-grid">
+        <div class="nm-footer-brand"><a href="/#top" aria-label="mani, наверх"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><p>mani. Финансовый радар с характером</p></div>
+        <nav aria-label="Навигация в подвале"><a href="/#about">О приложении</a><a href="/#features">Возможности</a><a href="/#security">Безопасность</a><a href="/#contacts">Контакты</a><a href="/guides">Гайды</a><a href="/faq">FAQ</a></nav>
+        <nav aria-label="Юридические документы"><a href="/terms">Пользовательское соглашение</a><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
+        <p class="nm-copyright">© 2026 mani</p>
+      </div>
+    </footer>
+  <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3681438;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript><script src="/analytics-client.js?v=ac27e1d875bd"></script><script src="/product-config.js?v=20261106-clarity"></script><script src="/assets/landing-people-v1/product-status-growth-20261130.js"></script><script src="/assets/landing-people-v1/guide-page-analytics-20261211.js"></script><script>const menu=document.querySelector('.nm-menu'),nav=document.querySelector('.nm-mobile-menu');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)});</script>
+
+<dialog id="guide-phone-handoff" aria-labelledby="guide-handoff-title">
+  <h2 id="guide-handoff-title">Продолжи на телефоне</h2>
+  <p>Наведи камеру на QR. Откроется нужный шаг этого гайда</p>
+  <img alt="QR для продолжения в Мани" width="224" height="224" hidden>
+  <input type="text" readonly aria-label="Ссылка для телефона">
+  <div class="guide-handoff-actions">
+    <button class="gp-button" type="button" data-handoff-copy>Скопировать ссылку</button>
+    <form method="dialog"><button type="submit" autofocus>Закрыть</button></form>
+  </div>
+  <p role="status" aria-live="polite"></p>
+</dialog>
+<script src="/assets/landing-people-v1/guide-handoff-20261211.js"></script>
+</body>
+</html>

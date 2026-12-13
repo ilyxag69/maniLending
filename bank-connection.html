@@ -3,8 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Не подключается банк в mani. Решение проблем</title>
-  <meta name="description" content="Инструкции по подключению и обновлению банков в mani: SMS-коды, VPN, подтверждение входа, задержки операций и временные ошибки банков." />
+    <script data-mani-early-handoff>
+      document.addEventListener("click", function (event) {
+        try {
+          const link = event.target?.closest?.("a[data-product-cta]");
+          if (!link || link.getAttribute("aria-disabled") === "true") return;
+          const url = new URL(link.href);
+          if (url.origin !== "https://webapp.moimani.ai" || url.username || url.password) return;
+          const current = new URL(location.href).searchParams;
+          for (const key of ["source", "medium", "campaign", "content", "term"]) {
+            const value = current.get(`utm_${key}`);
+            if (value) url.searchParams.set(`utm_${key}`, value.replace(/[\r\n\t]/g, " ").slice(0, 100));
+          }
+          link.href = url.href;
+        } catch {}
+      }, true);
+    </script>
+  <title>Почему банк не подключается к Мани и как обновить операции | Мани</title>
+  <meta name="description" content="Не приходит код, пропали счета или не обновляются операции в Мани? Выбери этап подключения банка и проверь, что делать дальше и как связаться с поддержкой" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#f7f9fc" />
   <link rel="canonical" href="https://moimani.ai/support/bank-connection" />
@@ -12,15 +28,15 @@
   <meta property="og:site_name" content="mani" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:url" content="https://moimani.ai/support/bank-connection" />
-  <meta property="og:title" content="Не подключается банк в mani. Решение проблем" />
-  <meta property="og:description" content="Короткие инструкции по подключению и обновлению банков в mani." />
+  <meta property="og:title" content="Почему банк не подключается к Мани и как обновить операции" />
+  <meta property="og:description" content="Не приходит код, пропали счета или не обновляются операции в Мани? Выбери этап подключения банка и проверь, что делать дальше и как связаться с поддержкой" />
   <meta property="og:image" content="https://moimani.ai/og-image-v6.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Помощь mani с подключением банка" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Не подключается банк в mani. Решение проблем" />
-  <meta name="twitter:description" content="SMS-коды, VPN, подтверждение входа, задержки операций и временные ошибки банков." />
+  <meta name="twitter:title" content="Почему банк не подключается к Мани и как обновить операции" />
+  <meta name="twitter:description" content="Не приходит код, пропали счета или не обновляются операции в Мани? Выбери этап подключения банка и проверь, что делать дальше и как связаться с поддержкой" />
   <meta name="twitter:image" content="https://moimani.ai/og-image-v6.jpg" />
   <link rel="icon" href="/assets/favicon.png" />
   <link rel="preload" href="/assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin />
@@ -35,6 +51,7 @@
 <link rel="stylesheet" href="/launch-20261027.css?v=20261020-1" />
 <link rel="stylesheet" href="/clarity-shell.css?v=20261106-1" />
 <link rel="stylesheet" href="/site-footer.css?v=20261106-air-1" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://moimani.ai/support/bank-connection", "name": "Почему банк не подключается к Мани и как обновить операции", "inLanguage": "ru-RU", "isPartOf": {"@id": "https://moimani.ai/#website"}, "about": {"@id": "https://moimani.ai/#app"}, "dateModified": "2026-12-14"}</script>
 </head>
 <body class="nm-page nm-secondary-page bs-page">
   <header class="header nm-header"><a class="logo nm-logo" href="/" aria-label="mani, на главную"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><nav class="nav nm-nav" aria-label="Основная навигация"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a></nav><a class="nm-button nm-button-primary nm-header-cta" href="https://webapp.moimani.ai/" data-product-cta data-early-access="header">Открыть Мани</a><button class="menu nm-menu" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button></header>
@@ -50,7 +67,7 @@
         <div class="bs-hero-copy">
           <p class="bs-kicker"><span aria-hidden="true">?</span> Помощь с подключением</p>
           <h1 id="bs-title">Не получается<br />подключить <em>банк?</em></h1>
-          <p class="bs-lead">Выбери симптом и пройди короткую проверку. Она поможет понять, что попробовать самому и что передать команде</p>
+          <p class="bs-lead">Не приходит код или не видны новые операции? Выбери, на каком шаге остановилось подключение. Мани подскажет, что проверить и когда обратиться в поддержку</p>
         </div>
         <div class="bs-hero-art" aria-hidden="true"><span></span><img src="/assets/newmani/hero-v1/mascots/motivator_cutout_transparent.webp" alt="" /></div>
         <div class="bs-neutral"><span aria-hidden="true">i</span><p>mani не управляет твоим банковским счётом и не может выполнять переводы. Подключение нужно только для получения данных с твоего согласия</p></div>
@@ -61,7 +78,7 @@
       </section>
 
       <section class="bs-first-check" aria-labelledby="first-check-title">
-        <div class="bs-section-heading"><p>Быстрый старт</p><h2 id="first-check-title">Сначала проверь это</h2><span>Пять коротких действий решают большинство временных проблем</span></div>
+        <div class="bs-section-heading"><p>Быстрый старт</p><h2 id="first-check-title">Сначала проверь это</h2><span>Пять проверок перед повторным подключением</span></div>
         <ol class="bs-check-grid">
           <li><b>1</b><div><h3>Вход в банк</h3><p>Открой приложение или сайт банка и проверь, работает ли вход</p></div></li>
           <li><b>2</b><div><h3>VPN и фильтры</h3><p>На время отключи VPN, прокси, Private DNS и блокировщики</p></div></li>
@@ -128,20 +145,20 @@
         </form>
       </section>
     </div>
-  </main>
+  <section class="nm-container gp-section" aria-labelledby="support-next-mani"><h2 id="support-next-mani">После подключения</h2><p><a href="/start-mani" data-growth-handoff>Как проверить первые операции</a> · <a href="/web-version" data-growth-handoff>Как добавить Мани на главный экран</a></p></section></main>
 
   <footer class="nm-footer" id="site-footer">
       <div class="nm-container nm-footer-grid">
         <div class="nm-footer-brand"><a href="/#top" aria-label="mani, наверх"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><p>mani. Финансовый радар с характером</p></div>
         <nav aria-label="Навигация в подвале"><a href="/#about">О приложении</a><a href="/#features">Возможности</a><a href="/#security">Безопасность</a><a href="/#contacts">Контакты</a><a href="/guides">Гайды</a><a href="/faq">FAQ</a></nav>
-        <nav aria-label="Юридические документы"><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
+        <nav aria-label="Юридические документы"><a href="/terms">Пользовательское соглашение</a><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
         <p class="nm-copyright">© 2026 mani</p>
       </div>
     </footer>
   <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3681438;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript>
-  <script src="/analytics-client.js?v=20260918-release-1"></script>
+  <script src="/analytics-client.js?v=ac27e1d875bd"></script>
   <script src="/product-config.js?v=20261106-clarity"></script>
-  <script src="/product-status.js?v=20261106-clarity"></script>
+  <script src="/assets/landing-people-v1/product-status-growth-20261130.js"></script>
   <script type="module" src="/bank-support.js?v=20260817-bank-support-1"></script>
 </body>
 </html>

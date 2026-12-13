@@ -3,23 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Гайды по личным финансам без сложных терминов | mani</title>
-  <meta name="description" content="Практичные гайды mani о контроле расходов, поиске забытых подписок и работе финансового помощника с ИИ" />
+    <script data-mani-early-handoff>
+      document.addEventListener("click", function (event) {
+        try {
+          const link = event.target?.closest?.("a[data-product-cta]");
+          if (!link || link.getAttribute("aria-disabled") === "true") return;
+          const url = new URL(link.href);
+          if (url.origin !== "https://webapp.moimani.ai" || url.username || url.password) return;
+          const current = new URL(location.href).searchParams;
+          for (const key of ["source", "medium", "campaign", "content", "term"]) {
+            const value = current.get(`utm_${key}`);
+            if (value) url.searchParams.set(`utm_${key}`, value.replace(/[\r\n\t]/g, " ").slice(0, 100));
+          }
+          link.href = url.href;
+        } catch {}
+      }, true);
+    </script>
+  <title>Гайды и калькуляторы по личным финансам | Мани</title>
+  <meta name="description" content="Рассчитай бюджет до зарплаты, проверь платные подписки и сравни расходы за два месяца. Инструкции по картам, кэшбэку и работе с Мани" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://moimani.ai/guides" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="mani" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:url" content="https://moimani.ai/guides" />
-  <meta property="og:title" content="Гайды mani о личных финансах" />
-  <meta property="og:description" content="Короткие и практичные материалы без банковского языка" />
+  <meta property="og:title" content="Гайды и калькуляторы по личным финансам" />
+  <meta property="og:description" content="Рассчитай бюджет до зарплаты, проверь платные подписки и сравни расходы за два месяца. Инструкции по картам, кэшбэку и работе с Мани" />
   <meta property="og:image" content="https://moimani.ai/og-image-v6.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="mani, ИИ-помощник по личным финансам" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Гайды mani о личных финансах" />
-  <meta name="twitter:description" content="Короткие и практичные материалы без банковского языка" />
+  <meta name="twitter:title" content="Гайды и калькуляторы по личным финансам" />
+  <meta name="twitter:description" content="Рассчитай бюджет до зарплаты, проверь платные подписки и сравни расходы за два месяца. Инструкции по картам, кэшбэку и работе с Мани" />
   <meta name="twitter:image" content="https://moimani.ai/og-image-v6.jpg" />
   <link rel="icon" href="/assets/favicon.png" />
   <link rel="preload" href="/assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin />
@@ -27,8 +43,8 @@
   <link rel="stylesheet" href="/site-chrome.css?v=20260902-mobile-polish-1" />
   <link rel="stylesheet" href="/secondary-pages-modern.css?v=20260903-unified-1" />
 <link rel="stylesheet" href="/guide-pages.css?v=20260923-links-2" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Гайды mani о личных финансах","url":"https://moimani.ai/guides","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"mani","url":"https://moimani.ai/"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Гайды mani","itemListElement":[{"@type":"ListItem","position":1,"url":"https://moimani.ai/start-mani","name":"Первый день с mani: от входа до полезного вопроса"},{"@type":"ListItem","position":2,"url":"https://moimani.ai/voprosy-mani","name":"Что спросить у финансового ИИ: 7 вопросов для mani"},{"@type":"ListItem","position":3,"url":"https://moimani.ai/dannye-v-mani","name":"Как проверить данные в mani и не перепутать остаток со свободными деньгами"},{"@type":"ListItem","position":4,"url":"https://moimani.ai/prilozhenie-dlya-ucheta-rashodov","name":"Как выбрать приложение для учёта расходов"},{"@type":"ListItem","position":5,"url":"https://moimani.ai/otmenit-yandex-plus","name":"Как отменить Яндекс Плюс"},{"@type":"ListItem","position":6,"url":"https://moimani.ai/otmenit-ivi","name":"Как отменить подписку Иви"},{"@type":"ListItem","position":7,"url":"https://moimani.ai/kontrol-rashodov","name":"Куда уходят деньги и как это быстро увидеть"},{"@type":"ListItem","position":8,"url":"https://moimani.ai/poisk-podpisok","name":"Сколько стоят твои подписки"},{"@type":"ListItem","position":9,"url":"https://moimani.ai/finansovyi-pomoshchnik","name":"Что должен делать финансовый помощник"},{"@type":"ListItem","position":10,"url":"https://moimani.ai/obiedinit-scheta","name":"Как собрать счета разных банков в одной картине"},{"@type":"ListItem","position":11,"url":"https://moimani.ai/neznakomoe-spisanie","name":"Незнакомое списание: что проверить сначала"},{"@type":"ListItem","position":12,"url":"https://moimani.ai/byudzhet-do-zarplaty","name":"Сколько можно тратить до зарплаты"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Гайды и калькуляторы по личным финансам","url":"https://moimani.ai/guides","inLanguage":"ru-RU","isPartOf":{"@id":"https://moimani.ai/#website"},"dateModified":"2026-12-14"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Гайды mani","itemListElement":[{"@type":"ListItem","position":1,"url":"https://moimani.ai/start-mani","name":"Первый день с mani: от входа до полезного вопроса"},{"@type":"ListItem","position":2,"url":"https://moimani.ai/voprosy-mani","name":"Что спросить у финансового ИИ: 7 вопросов для mani"},{"@type":"ListItem","position":3,"url":"https://moimani.ai/dannye-v-mani","name":"Как проверить данные в mani и не перепутать остаток со свободными деньгами"},{"@type":"ListItem","position":4,"url":"https://moimani.ai/support/bank-connection","name":"Почему банк не подключается к Мани?"},{"@type":"ListItem","position":5,"url":"https://moimani.ai/prilozhenie-dlya-ucheta-rashodov","name":"Как выбрать приложение для учёта расходов"},{"@type":"ListItem","position":6,"url":"https://moimani.ai/otmenit-yandex-plus","name":"Как отменить Яндекс Плюс"},{"@type":"ListItem","position":7,"url":"https://moimani.ai/otmenit-ivi","name":"Как отменить подписку Иви"},{"@type":"ListItem","position":8,"url":"https://moimani.ai/keshbek-po-kartam","name":"Какой картой выгоднее платить?"},{"@type":"ListItem","position":9,"url":"https://moimani.ai/sravnit-rashody","name":"Куда ушла разница?"},{"@type":"ListItem","position":10,"url":"https://moimani.ai/kontrol-rashodov","name":"Куда уходят деньги и как это быстро увидеть"},{"@type":"ListItem","position":11,"url":"https://moimani.ai/poisk-podpisok","name":"Сколько стоят твои подписки"},{"@type":"ListItem","position":12,"url":"https://moimani.ai/finansovyi-pomoshchnik","name":"Что должен делать финансовый помощник"},{"@type":"ListItem","position":13,"url":"https://moimani.ai/obiedinit-scheta","name":"Как собрать счета разных банков в одной картине"},{"@type":"ListItem","position":14,"url":"https://moimani.ai/dve-karty-na-odin-schet","name":"Можно ли привязать две карты к одному счёту?"},{"@type":"ListItem","position":15,"url":"https://moimani.ai/pokupki-i-cheki","name":"Как найти покупку по операции и посмотреть состав чека"},{"@type":"ListItem","position":16,"url":"https://moimani.ai/razbor-bankovskoy-vypiski","name":"Как разобрать банковскую выписку и понять, куда ушли деньги"},{"@type":"ListItem","position":17,"url":"https://moimani.ai/neznakomoe-spisanie","name":"Незнакомое списание: что проверить сначала"},{"@type":"ListItem","position":18,"url":"https://moimani.ai/byudzhet-do-zarplaty","name":"Сколько можно тратить до зарплаты"}],"numberOfItems":18}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://moimani.ai/"},{"@type":"ListItem","position":2,"name":"Гайды","item":"https://moimani.ai/guides"}]}</script>
   <link rel="stylesheet" href="/release-readiness.css?v=20260918-1" />
 <link rel="stylesheet" href="/launch-20261027.css?v=20261020-1" />
@@ -46,18 +62,24 @@
       <div><p class="gp-kicker">Полезное без финансового занудства</p><h1>Гайды по Мани<br /> <span>и личным финансам</span></h1><p class="gp-lead">Инструкции по Мани, разборы расходов и калькуляторы. Выбери задачу, с которой хочешь разобраться</p></div>
     </section>
 
-    <section class="clarity-guide-group" aria-labelledby="guide-start-title"><h2 id="guide-start-title">Начать с Мани</h2><p>Знакомство с будущей веб версией, полезные вопросы и проверка данных</p><div class="gp-hub-grid"><a class="gp-hub-card gp-glass" href="/start-mani"><small>Первый день с Мани</small><h2>Первый день с mani: от входа до полезного вопроса</h2><p>Не надо разбирать всю финансовую жизнь за вечер. Начни с одного счёта и одного вопроса, на который действительно хочешь получить ответ</p><strong>Открыть гайд</strong></a>
-<a class="gp-hub-card gp-glass" href="/voprosy-mani"><small>Вопросы без финансового шаманства</small><h2>Что спросить у финансового ИИ: 7 вопросов для mani</h2><p>«Сделай меня богатым» звучит бодро. Но полезный разговор обычно начинается с периода, задачи и данных, которые у помощника действительно есть</p><strong>Открыть гайд</strong></a>
-<a class="gp-hub-card gp-glass" href="/dannye-v-mani"><small>Доверяй, но сверяй период</small><h2>Как проверить данные в mani и не перепутать остаток со свободными деньгами</h2><p>Самая дорогая ошибка иногда выглядит как аккуратная цифра. Разбираемся, что означает финансовая картина и чего она пока не знает</p><strong>Открыть гайд</strong></a></div></section>
-<section class="clarity-guide-group" aria-labelledby="guide-money-title"><h2 id="guide-money-title">Разобраться в деньгах</h2><p>Практические инструкции и калькуляторы, которыми можно пользоваться уже сейчас</p><div class="gp-hub-grid"><a class="gp-hub-card gp-glass" href="/prilozhenie-dlya-ucheta-rashodov"><small>Выбор приложения</small><h2>Как выбрать приложение для учёта расходов</h2><p>Сравни способы учёта, проверь стоимость и безопасность под свою задачу</p><strong>Открыть гайд</strong></a>
-<a class="gp-hub-card gp-glass" href="/otmenit-yandex-plus"><small>Отмена подписки</small><h2>Как отменить Яндекс Плюс</h2><p>Найди правильный кабинет и проверь, что автопродление отключено</p><strong>Открыть гайд</strong></a>
-<a class="gp-hub-card gp-glass" href="/otmenit-ivi"><small>Отмена подписки</small><h2>Как отменить подписку Иви</h2><p>Отключи продление с учётом способа оплаты, а не устройства</p><strong>Открыть гайд</strong></a>
-<a class="gp-hub-card gp-glass" href="/kontrol-rashodov"><small>Контроль расходов</small><h2>Куда уходят деньги и как это быстро увидеть</h2><p>Способ найти рост трат без ручного разбора каждой покупки</p><strong>Открыть гайд</strong></a>
-<a class="gp-hub-card gp-glass" href="/poisk-podpisok"><small>Гайд и калькулятор</small><h2>Сколько стоят твои подписки</h2><p>Посчитай расходы за месяц и год, отметь ненужное и узнай, где проверить регулярные списания</p><strong>Посчитать подписки</strong></a>
-<a class="gp-hub-card gp-glass" href="/finansovyi-pomoshchnik"><small>ИИ и финансы</small><h2>Что должен делать финансовый помощник</h2><p>Где ИИ действительно экономит время, а где решение остаётся за человеком</p><strong>Открыть гайд</strong></a>
-<a class="gp-hub-card gp-glass" href="/obiedinit-scheta"><small>Счета и банки</small><h2>Как собрать счета разных банков в одной картине</h2><p>Что важно увидеть вместе, чтобы не сверять приложения вручную</p><strong>Открыть гайд</strong></a>
-<a class="gp-hub-card gp-glass" href="/neznakomoe-spisanie"><small>Безопасность расходов</small><h2>Незнакомое списание: что проверить сначала</h2><p>Когда сразу обращаться в банк и как разобраться в деталях платежа</p><strong>Открыть гайд</strong></a>
-<a class="gp-hub-card gp-glass" href="/byudzhet-do-zarplaty"><small>Гайд и калькулятор</small><h2>Сколько можно тратить до зарплаты</h2><p>Учти обязательные платежи и резерв, получи ориентир расходов на день без регистрации</p><strong>Рассчитать бюджет</strong></a></div></section>
+    <section class="clarity-guide-group" aria-labelledby="guide-start-title"><h2 id="guide-start-title">Начать с Мани</h2><p>Как открыть Мани на телефоне, подключить банк и задать первый вопрос в чате</p><div class="gp-hub-grid"><a class="gp-hub-card gp-glass" href="/start-mani" data-growth-handoff><small>Первый день с Мани</small><h2>Первый день с mani: от входа до полезного вопроса</h2><p>Не надо разбирать всю финансовую жизнь за вечер. Начни с одного счёта и одного вопроса, на который действительно хочешь получить ответ</p><strong>Открыть гайд</strong></a>
+<a class="gp-hub-card gp-glass" href="/voprosy-mani" data-growth-handoff><small>Вопросы без финансового шаманства</small><h2>Что спросить у финансового ИИ: 7 вопросов для mani</h2><p>«Сделай меня богатым» звучит бодро. Но полезный разговор обычно начинается с периода, задачи и данных, которые у помощника действительно есть</p><strong>Открыть гайд</strong></a>
+<a class="gp-hub-card gp-glass" href="/dannye-v-mani" data-growth-handoff><small>Доверяй, но сверяй период</small><h2>Как проверить данные в mani и не перепутать остаток со свободными деньгами</h2><p>Самая дорогая ошибка иногда выглядит как аккуратная цифра. Разбираемся, что означает финансовая картина и чего она пока не знает</p><strong>Открыть гайд</strong></a>
+<a class="gp-hub-card gp-glass" href="/support/bank-connection" data-growth-handoff><small>Помощь</small><h2>Почему банк не подключается к Мани?</h2><p>Что проверить, если не приходит код, не видны счета или перестали обновляться операции</p><strong>Проверить подключение</strong></a></div></section>
+<section class="clarity-guide-group" aria-labelledby="guide-money-title"><h2 id="guide-money-title">Разобраться в деньгах</h2><p>Практические инструкции и калькуляторы, которыми можно пользоваться уже сейчас</p><div class="gp-hub-grid"><a class="gp-hub-card gp-glass" href="/prilozhenie-dlya-ucheta-rashodov" data-growth-handoff><small>Выбор приложения</small><h2>Как выбрать приложение для учёта расходов</h2><p>Сравни способы учёта, проверь стоимость и безопасность под свою задачу</p><strong>Открыть гайд</strong></a>
+<a class="gp-hub-card gp-glass" href="/otmenit-yandex-plus" data-growth-handoff><small>Отмена подписки</small><h2>Как отменить Яндекс Плюс</h2><p>Найди правильный кабинет и проверь, что автопродление отключено</p><strong>Открыть гайд</strong></a>
+<a class="gp-hub-card gp-glass" href="/otmenit-ivi" data-growth-handoff><small>Отмена подписки</small><h2>Как отменить подписку Иви</h2><p>Отключи продление с учётом способа оплаты, а не устройства</p><strong>Открыть гайд</strong></a>
+<a class="gp-hub-card gp-glass" href="/keshbek-po-kartam" data-growth-handoff><small>Кэшбэк по картам</small><h2>Какой картой выгоднее платить?</h2><p>Сравни ставки перед покупкой в супермаркете, аптеке или на заправке</p><strong>Открыть гайд</strong></a>
+<a class="gp-hub-card gp-glass" href="/sravnit-rashody" data-growth-handoff><small>Калькулятор расходов</small><h2>Куда ушла разница?</h2><p>Сравни траты за два месяца и увидишь, какие категории дали рост</p><strong>Открыть калькулятор</strong></a>
+<a class="gp-hub-card gp-glass" href="/kontrol-rashodov" data-growth-handoff><small>Контроль расходов</small><h2>Куда уходят деньги и как это быстро увидеть</h2><p>Способ найти рост трат без ручного разбора каждой покупки</p><strong>Открыть гайд</strong></a>
+<a class="gp-hub-card gp-glass" href="/poisk-podpisok" data-growth-handoff><small>Гайд и калькулятор</small><h2>Сколько стоят твои подписки</h2><p>Посчитай расходы за месяц и год, отметь ненужное и узнай, где проверить регулярные списания</p><strong>Посчитать подписки</strong></a>
+<a class="gp-hub-card gp-glass" href="/finansovyi-pomoshchnik" data-growth-handoff><small>ИИ и финансы</small><h2>Что должен делать финансовый помощник</h2><p>Где ИИ действительно экономит время, а где решение остаётся за человеком</p><strong>Открыть гайд</strong></a>
+<a class="gp-hub-card gp-glass" href="/obiedinit-scheta" data-growth-handoff><small>Счета и банки</small><h2>Как собрать счета разных банков в одной картине</h2><p>Что важно увидеть вместе, чтобы не сверять приложения вручную</p><strong>Открыть гайд</strong></a>
+<a class="gp-hub-card gp-glass" href="/dve-karty-na-odin-schet" data-growth-handoff><small>Карты и счета</small><h2>Можно ли привязать две карты к одному счёту?</h2><p>Как отличить общий баланс от двух отдельных счетов и посчитать траты без дублей</p><strong>Открыть гайд</strong></a>
+<a class="gp-hub-card gp-glass" data-growth-handoff href="/pokupki-i-cheki"><small>Покупки и чеки</small><h2>Как найти покупку по операции и посмотреть состав чека</h2><p>Путь от списания в банке до товаров в доступном чеке</p><strong>Открыть гайд</strong></a>
+<a class="gp-hub-card gp-glass" href="/razbor-bankovskoy-vypiski" data-growth-handoff><small>Банковская выписка</small><h2>Как разобрать банковскую выписку и понять, куда ушли деньги</h2><p>Как отделить покупки от переводов, проверить возвраты и сравнить траты</p><strong>Открыть гайд</strong></a>
+<a class="gp-hub-card gp-glass" href="/neznakomoe-spisanie" data-growth-handoff><small>Безопасность расходов</small><h2>Незнакомое списание: что проверить сначала</h2><p>Когда сразу обращаться в банк и как разобраться в деталях платежа</p><strong>Открыть гайд</strong></a>
+<a class="gp-hub-card gp-glass" href="/byudzhet-do-zarplaty" data-growth-handoff><small>Гайд и калькулятор</small><h2>Сколько можно тратить до зарплаты</h2><p>Учти обязательные платежи и резерв, получи ориентир расходов на день без регистрации</p><strong>Рассчитать бюджет</strong></a></div></section>
     <section class="gp-section gp-glass" aria-labelledby="guides-test-title">
       <h2 id="guides-test-title">Попробуй Мани <span>на своих задачах</span></h2>
       <p>Открой Мани на смартфоне и начни с общей картины счетов и операций</p>
@@ -69,12 +91,12 @@
       <div class="nm-container nm-footer-grid">
         <div class="nm-footer-brand"><a href="/#top" aria-label="mani, наверх"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><p>mani. Финансовый радар с характером</p></div>
         <nav aria-label="Навигация в подвале"><a href="/#about">О приложении</a><a href="/#features">Возможности</a><a href="/#security">Безопасность</a><a href="/#contacts">Контакты</a><a href="/guides">Гайды</a><a href="/faq">FAQ</a></nav>
-        <nav aria-label="Юридические документы"><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
+        <nav aria-label="Юридические документы"><a href="/terms">Пользовательское соглашение</a><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
         <p class="nm-copyright">© 2026 mani</p>
       </div>
     </footer>
   <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3681438;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript>
-  <script src="/analytics-client.js?v=20260918-release-1"></script><script src="/product-config.js?v=20261106-clarity"></script><script src="/product-status.js?v=20261106-clarity"></script><script src="/page-analytics.js?v=20260918-release-1"></script>
+  <script src="/analytics-client.js?v=ac27e1d875bd"></script><script src="/product-config.js?v=20261106-clarity"></script><script src="/assets/landing-people-v1/product-status-growth-20261130.js"></script><script src="/page-analytics.js?v=50fbf75c93f2"></script>
   <script>const menu=document.querySelector('.nm-menu'),nav=document.querySelector('.nm-mobile-menu');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)});</script>
 </body>
 </html>
