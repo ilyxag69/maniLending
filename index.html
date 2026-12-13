@@ -3,8 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mani. Контроль расходов и счета в одном месте</title>
-    <meta name="description" content="Мани собирает счета и операции, помогает разобраться в расходах и платежах. Открой веб приложение на iPhone или Android и задай вопрос о своих деньгах" />
+    <script data-mani-early-handoff>
+      document.addEventListener("click", function (event) {
+        try {
+          const link = event.target?.closest?.("a[data-product-cta]");
+          if (!link || link.getAttribute("aria-disabled") === "true") return;
+          const url = new URL(link.href);
+          if (url.origin !== "https://webapp.moimani.ai" || url.username || url.password) return;
+          const current = new URL(location.href).searchParams;
+          for (const key of ["source", "medium", "campaign", "content", "term"]) {
+            const value = current.get(`utm_${key}`);
+            if (value) url.searchParams.set(`utm_${key}`, value.replace(/[\r\n\t]/g, " ").slice(0, 100));
+          }
+          link.href = url.href;
+        } catch {}
+      }, true);
+    </script>
+    <title>Мани | ИИ помощник для личных финансов</title>
+    <meta name="description" content="Мани помогает понять личные финансы. Счета и операции подключённых банков, кэшбэк по картам и чат с ИИ для разбора расходов. На iPhone и Android в браузере" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#f7f9fc" />
     <meta name="format-detection" content="telephone=no" />
@@ -16,8 +32,8 @@
     <meta property="og:site_name" content="mani" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:url" content="https://moimani.ai/" />
-    <meta property="og:title" content="mani. Контроль расходов и счета в одном месте" />
-    <meta property="og:description" content="ИИ помощник для денег и повседневных задач. Счета, расходы, планы и разговор с Мани. Открой на iPhone или Android" />
+    <meta property="og:title" content="Мани | ИИ помощник для личных финансов" />
+    <meta property="og:description" content="Мани помогает понять личные финансы. Счета и операции подключённых банков, кэшбэк по картам и чат с ИИ для разбора расходов. На iPhone и Android в браузере" />
     <meta property="og:image" content="https://moimani.ai/og-image-v6.jpg" />
     <meta property="og:image:url" content="https://moimani.ai/og-image-v6.jpg" />
     <meta property="og:image:secure_url" content="https://moimani.ai/og-image-v6.jpg" />
@@ -27,8 +43,8 @@
     <meta property="og:image:alt" content="mani, счета и траты в одном месте" />
     <link rel="image_src" href="https://moimani.ai/og-image-v6.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="mani. Контроль расходов и счета в одном месте" />
-    <meta name="twitter:description" content="ИИ помощник для денег и повседневных задач. Счета, расходы, планы и разговор с Мани. Открой на iPhone или Android" />
+    <meta name="twitter:title" content="Мани | ИИ помощник для личных финансов" />
+    <meta name="twitter:description" content="Мани помогает понять личные финансы. Счета и операции подключённых банков, кэшбэк по картам и чат с ИИ для разбора расходов. На iPhone и Android в браузере" />
     <meta name="twitter:image" content="https://moimani.ai/og-image-v6.jpg" />
     <meta name="twitter:image:alt" content="mani, счета и траты в одном месте" />
     <script>
@@ -36,73 +52,190 @@
     </script>
     <link rel="preload" href="assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="assets/favicon.png" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://moimani.ai/#organization",
-            "name": "mani",
-            "url": "https://moimani.ai/",
-            "logo": "https://moimani.ai/assets/brand/mani-black.png",
-            "sameAs": [
-              "https://www.instagram.com/moimani.ai",
-              "https://t.me/eto_mani",
-              "https://www.youtube.com/@Mani.ai_app",
-              "https://vkvideo.ru/@club240056458",
-              "https://dzen.ru/user/k88jy5w3kcoxjabefs8g_u6d1ve"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://moimani.ai/#website",
-            "url": "https://moimani.ai/",
-            "name": "mani",
-            "inLanguage": "ru-RU",
-            "publisher": { "@id": "https://moimani.ai/#organization" }
-          },
-          {
-            "@type": "SoftwareApplication",
-            "@id": "https://moimani.ai/#app",
-            "name": "mani",
-            "url": "https://moimani.ai/",
-            "applicationCategory": "FinanceApplication",
-            "operatingSystem": "iOS, Android, Web",
-            "inLanguage": "ru-RU",
-            "description": "Веб приложение: подключённые счета, расходы, ближайшие платежи и ИИ чат с текстом, фото и документами",
-            "publisher": { "@id": "https://moimani.ai/#organization" }
-          }
-        ]
-      }
-    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://moimani.ai/#organization","name":"mani","url":"https://moimani.ai/","logo":"https://moimani.ai/assets/brand/mani-black.png","sameAs":["https://www.instagram.com/moimani.ai","https://t.me/eto_mani","https://www.youtube.com/@Mani.ai_app","https://vkvideo.ru/@club240056458","https://dzen.ru/user/k88jy5w3kcoxjabefs8g_u6d1ve"]},{"@type":"WebSite","@id":"https://moimani.ai/#website","url":"https://moimani.ai/","name":"mani","inLanguage":"ru-RU","publisher":{"@id":"https://moimani.ai/#organization"}},{"@type":"SoftwareApplication","@id":"https://moimani.ai/#app","name":"mani","url":"https://moimani.ai/","applicationCategory":"FinanceApplication","operatingSystem":"iOS, Android, Web","inLanguage":"ru-RU","description":"Мани помогает понять личные финансы. Счета и операции подключённых банков, кэшбэк по картам и чат с ИИ для разбора расходов. На iPhone и Android в браузере","publisher":{"@id":"https://moimani.ai/#organization"},"alternateName":"Мани","featureList":["Счета, остатки и операции подключённых банков","Доходы и расходы за месяц","Кэшбэк по категориям подключённых банков при наличии данных","Поиск операций и доступные товарные чеки","Предстоящие платежи","Чат с ИИ о личных финансах, диктовка, фото и документы"],"subjectOf":[{"@type":"WebPage","@id":"https://moimani.ai/finansovyi-pomoshchnik"},{"@type":"WebPage","@id":"https://moimani.ai/keshbek-po-kartam"},{"@type":"WebPage","@id":"https://moimani.ai/dannye-v-mani"}]}]}</script>
     <link rel="stylesheet" href="/clarity-shell.css?v=20261106-1" />
     <link rel="stylesheet" href="/clarity-home.css?v=20261107-publication-2" />
 <link rel="stylesheet" href="/site-footer.css?v=20261106-air-1" />
+    
+    <script type="module" src="/assets/landing-people-v1/dialog-20261213-stories.js"></script>
+
+
+<link rel="stylesheet" href="/assets/landing-people-v1/dialog-20261213-simple.css">
+<script defer src="/assets/landing-people-v1/dialog-20261213-simple.js"></script>
 </head>
-  <body class="nm-page clarity-home">
+  <body class="nm-page clarity-home mani-story-home fresh" data-hero-cta-screen>
 <header class="header nm-header"><a class="logo nm-logo" href="/" aria-label="mani, на главную"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><nav class="nav nm-nav" aria-label="Основная навигация"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a></nav><a class="nm-button nm-button-primary nm-header-cta" href="https://webapp.moimani.ai/" data-product-cta data-early-access="header">Открыть Мани</a><button class="menu nm-menu" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button></header>
 <div class="mobile-menu-panel nm-mobile-menu" aria-hidden="true"><nav aria-label="Мобильное меню"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a><a href="/faq">Вопросы и ответы</a><a href="/#contacts">Связь с командой</a></nav><a class="nm-button nm-button-primary" href="https://webapp.moimani.ai/" data-product-cta data-early-access="mobile-menu">Открыть Мани</a></div>
 <main id="top">
-<section class="clarity-hero hero" id="about"><div class="clarity-wrap clarity-hero-grid"><div class="clarity-hero-copy"><p class="clarity-kicker">ИИ помощник в твоём смартфоне</p><h1 data-hero-headline><span class="clarity-headline-line">Пойми, куда</span><span class="clarity-headline-line">уходят <span>твои деньги</span></span></h1><p class="clarity-lead" data-hero-copy>Поговори с Мани о том, что важно тебе. Разберитесь в деньгах, обдумайте покупку или составьте план поездки. Счета и операции подключённых банков уже под рукой, а в чат можно добавить фото и документы</p><div class="clarity-hero-action"><a class="nm-button nm-button-primary" href="https://webapp.moimani.ai/" data-product-cta data-early-access="hero">Открыть Мани</a><p><span class="clarity-status-dot"></span><span data-launch-state>Веб версия уже доступна</span></p></div><p class="clarity-hero-note">На iPhone и Android, прямо в браузере<br /><a class="clarity-inline-link" href="/web-version">Как добавить на главный экран ↗</a></p></div>
-<figure class="clarity-product-figure clarity-real-product clarity-product-pair" data-product-preview data-screen="chat" aria-label="Два раздела Мани: финансовая сводка и ИИ чат"><div class="clarity-product-screens" role="group" aria-label="Экран приложения"><button type="button" data-product-screen="finance" aria-pressed="false">Финансы</button><button type="button" data-product-screen="chat" aria-pressed="true">ИИ чат</button></div><div class="clarity-device-stage"><div class="clarity-device-finance" data-screen-panel="finance"><span class="clarity-screen-label">Твои финансы</span><div class="clarity-phone-frame"><svg class="mani-air-device" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 878.2329" width="420" height="878.2329" role="img" aria-labelledby="mani-air-title" data-device-model="iphone-air"><title id="mani-air-title">Мани на iPhone Air: счета, операции и предстоящие платежи</title><defs><linearGradient id="mani-air-titanium" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#d1d5da"/><stop offset=".025" stop-color="#747b83"/><stop offset=".075" stop-color="#f6f7f8"/><stop offset=".5" stop-color="#9298a0"/><stop offset=".94" stop-color="#e3e6e9"/><stop offset="1" stop-color="#6c737c"/></linearGradient><linearGradient id="mani-air-edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".38" stop-color="#8d949c"/><stop offset=".72" stop-color="#eef1f4"/><stop offset="1" stop-color="#6c7279"/></linearGradient><clipPath id="mani-air-screen"><path d="M76 15.687878571428541H344C387.92 15.687878571428541 405 32.76787857142854 405 76.68787857142854V801.5450214285714C405 845.4650214285714 387.92 862.5450214285714 344 862.5450214285714H76C32.08 862.5450214285714 15 845.4650214285714 15 801.5450214285714V76.68787857142854C15 32.76787857142854 32.08 15.687878571428541 76 15.687878571428541Z"/></clipPath></defs><g fill="#9299a1" stroke="#59616a" stroke-width=".7"><rect x="-2.5" y="168" width="4" height="29" rx="2"/><rect x="-3" y="238" width="4.5" height="55" rx="2"/><rect x="-3" y="309" width="4.5" height="55" rx="2"/><rect x="418.5" y="256" width="4.5" height="78" rx="2"/><rect x="419" y="550" width="3.5" height="53" rx="1.7"/></g><path d="M74 0H346C399.28 0 420 20.72 420 74V804.2329C420 857.5129 399.28 878.2329 346 878.2329H74C20.72 878.2329 0 857.5129 0 804.2329V74C0 20.72 20.72 0 74 0Z" fill="url(#mani-air-titanium)" stroke="#4c535c" stroke-width="1"/><path d="M74 1.8H346C397.984 1.8 418.2 22.016 418.2 74V804.2328999999999C418.2 856.2168999999999 397.984 876.4328999999999 346 876.4328999999999H74C22.016 876.4328999999999 1.8 856.2168999999999 1.8 804.2328999999999V74C1.8 22.016 22.016 1.8 74 1.8Z" fill="none" stroke="url(#mani-air-edge)" stroke-width="1.5"/><path d="M74 4H346C396.4 4 416 23.6 416 74V804.2329C416 854.6329 396.4 874.2329 346 874.2329H74C23.6 874.2329 4 854.6329 4 804.2329V74C4 23.6 23.6 4 74 4Z" fill="#111316"/><g clip-path="url(#mani-air-screen)"><path d="M76 15.687878571428541H344C387.92 15.687878571428541 405 32.76787857142854 405 76.68787857142854V801.5450214285714C405 845.4650214285714 387.92 862.5450214285714 344 862.5450214285714H76C32.08 862.5450214285714 15 845.4650214285714 15 801.5450214285714V76.68787857142854C15 32.76787857142854 32.08 15.687878571428541 76 15.687878571428541Z" fill="#f1f6f8"/><image href="/assets/mani/product/mani-finances-screen-tall-20261106@2x.webp?v=air-model-1" x="15" y="69.68787857142854" width="390" height="770" preserveAspectRatio="xMidYMid meet"/><rect x="15" y="839.6878785714285" width="390" height="22.85714285714289" fill="#e9eef2"/><g aria-hidden="true"><text x="43" y="49.68787857142854" fill="#14252e" font-family="Arial,sans-serif" font-size="18" font-weight="600">9:41</text><rect x="154" y="27.68787857142854" width="112" height="32" rx="16" fill="#080a0c"/><circle cx="252" cy="43.68787857142854" r="5" fill="#132332"/><circle cx="251" cy="42.68787857142854" r="2.2" fill="#38546b"/><g transform="translate(327 36.68787857142854)" fill="#14252e"><path d="M0 10h3v5H0zm5-3h3v8H5zm5-3h3v11h-3zm5-4h3v15h-3zM23 5a10 10 0 0 1 14 0l-1.5 1.5a8 8 0 0 0-11 0zm3 3a6 6 0 0 1 8 0l-1.5 1.5a4 4 0 0 0-5 0zm3 3a2 2 0 0 1 2 0l-1 2z"/><rect x="42" y="3" width="17" height="10" rx="2" fill="none" stroke="#14252e"/><rect x="44" y="5" width="13" height="6" rx="1"/><path d="M60 6h2v4h-2z"/></g><rect x="151" y="849.5450214285714" width="118" height="5" rx="2.5" fill="#26323a"/></g></g></svg></div></div><div class="clarity-device-chat" data-screen-panel="chat"><span class="clarity-screen-label">Твой ИИ помощник</span><div class="clarity-phone-frame"><svg class="mani-air-device" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 878.2329" width="420" height="878.2329" role="img" aria-labelledby="mani-chat-air-title" data-device-model="iphone-air"><title id="mani-chat-air-title">ИИ чат Мани на iPhone Air: обсуждение цели и план поездки</title><defs><linearGradient id="mani-chat-air-titanium" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#d1d5da"/><stop offset=".025" stop-color="#747b83"/><stop offset=".075" stop-color="#f6f7f8"/><stop offset=".5" stop-color="#9298a0"/><stop offset=".94" stop-color="#e3e6e9"/><stop offset="1" stop-color="#6c737c"/></linearGradient><linearGradient id="mani-chat-air-edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".38" stop-color="#8d949c"/><stop offset=".72" stop-color="#eef1f4"/><stop offset="1" stop-color="#6c7279"/></linearGradient><clipPath id="mani-chat-air-screen"><path d="M76 15.687878571428541H344C387.92 15.687878571428541 405 32.76787857142854 405 76.68787857142854V801.5450214285714C405 845.4650214285714 387.92 862.5450214285714 344 862.5450214285714H76C32.08 862.5450214285714 15 845.4650214285714 15 801.5450214285714V76.68787857142854C15 32.76787857142854 32.08 15.687878571428541 76 15.687878571428541Z"/></clipPath></defs><g fill="#9299a1" stroke="#59616a" stroke-width=".7"><rect x="-2.5" y="168" width="4" height="29" rx="2"/><rect x="-3" y="238" width="4.5" height="55" rx="2"/><rect x="-3" y="309" width="4.5" height="55" rx="2"/><rect x="418.5" y="256" width="4.5" height="78" rx="2"/><rect x="419" y="550" width="3.5" height="53" rx="1.7"/></g><path d="M74 0H346C399.28 0 420 20.72 420 74V804.2329C420 857.5129 399.28 878.2329 346 878.2329H74C20.72 878.2329 0 857.5129 0 804.2329V74C0 20.72 20.72 0 74 0Z" fill="url(#mani-chat-air-titanium)" stroke="#4c535c" stroke-width="1"/><path d="M74 1.8H346C397.984 1.8 418.2 22.016 418.2 74V804.2328999999999C418.2 856.2168999999999 397.984 876.4328999999999 346 876.4328999999999H74C22.016 876.4328999999999 1.8 856.2168999999999 1.8 804.2328999999999V74C1.8 22.016 22.016 1.8 74 1.8Z" fill="none" stroke="url(#mani-chat-air-edge)" stroke-width="1.5"/><path d="M74 4H346C396.4 4 416 23.6 416 74V804.2329C416 854.6329 396.4 874.2329 346 874.2329H74C23.6 874.2329 4 854.6329 4 804.2329V74C4 23.6 23.6 4 74 4Z" fill="#111316"/><g clip-path="url(#mani-chat-air-screen)"><path d="M76 15.687878571428541H344C387.92 15.687878571428541 405 32.76787857142854 405 76.68787857142854V801.5450214285714C405 845.4650214285714 387.92 862.5450214285714 344 862.5450214285714H76C32.08 862.5450214285714 15 845.4650214285714 15 801.5450214285714V76.68787857142854C15 32.76787857142854 32.08 15.687878571428541 76 15.687878571428541Z" fill="#f1f6f8"/><image href="/assets/mani/product/mani-chat-screen-20261107.webp?v=1" x="15" y="69.68787857142854" width="390" height="770" preserveAspectRatio="xMidYMid meet"/><rect x="15" y="839.6878785714285" width="390" height="22.85714285714289" fill="#e9eef2"/><g aria-hidden="true"><text x="43" y="49.68787857142854" fill="#14252e" font-family="Arial,sans-serif" font-size="18" font-weight="600">9:41</text><rect x="154" y="27.68787857142854" width="112" height="32" rx="16" fill="#080a0c"/><circle cx="252" cy="43.68787857142854" r="5" fill="#132332"/><circle cx="251" cy="42.68787857142854" r="2.2" fill="#38546b"/><g transform="translate(327 36.68787857142854)" fill="#14252e"><path d="M0 10h3v5H0zm5-3h3v8H5zm5-3h3v11h-3zm5-4h3v15h-3zM23 5a10 10 0 0 1 14 0l-1.5 1.5a8 8 0 0 0-11 0zm3 3a6 6 0 0 1 8 0l-1.5 1.5a4 4 0 0 0-5 0zm3 3a2 2 0 0 1 2 0l-1 2z"/><rect x="42" y="3" width="17" height="10" rx="2" fill="none" stroke="#14252e"/><rect x="44" y="5" width="13" height="6" rx="1"/><path d="M60 6h2v4h-2z"/></g><rect x="151" y="849.5450214285714" width="118" height="5" rx="2.5" fill="#26323a"/></g></g></svg></div></div></div></figure></div></section>
 
-<section class="clarity-section" id="features"><div class="clarity-wrap"><header class="clarity-section-head"><p class="clarity-kicker">Знакомые вопросы, понятные ответы</p><h2>Меньше поисков<br /><span>больше ясности</span></h2></header><div class="clarity-jobs"><article><span class="clarity-job-label">Счета вместе</span><h3>Где сейчас<br /> мои деньги?</h3><p>Посмотри счета подключённых банков в одной сводке, вместо того чтобы сверять приложения по очереди</p><div class="clarity-job-foot">Балансы и история операций</div></article><article><span class="clarity-job-label">Расходы по делу</span><h3>На что ушло<br /> столько денег?</h3><p>Выбери период, категорию или магазин. За общей суммой увидишь конкретные операции</p><div class="clarity-job-foot">От категории к покупке</div></article><article><span class="clarity-job-label">Платежи впереди</span><h3>Что ещё<br /> предстоит оплатить?</h3><p>Посмотри ближайшие обязательства и предполагаемые повторные списания, чтобы знать, что проверить заранее</p><div class="clarity-job-foot">Дату и сумму сверяй с банком</div></article></div><div class="clarity-more-jobs"><article><h3>Не узнаёшь списание?</h3><p>Найди операцию по названию, дате или сумме и посмотри подробности, прежде чем гадать, куда делись деньги</p></article><article><h3>Хочешь разобраться без таблиц?</h3><p>Спроси Мани, сколько ушло на покупки за месяц, какие платежи впереди или что проверить в расходах</p></article><article><h3>Нужен контекст покупки?</h3><p>Открой доступный товарный чек банка или приложи к разговору фото и документ. Наличие чека зависит от банка</p></article></div><p class="clarity-small-note">Сейчас доступны Сбер и Т Банк. Набор продуктов, глубина истории и детали платежей зависят от банка</p></div></section>
+<section id="about" class="mani-story-hero wrap" aria-labelledby="hero-title">
+ <div class="mh-layout" role="region" aria-label="Возможности Мани" aria-roledescription="карусель">
+  <div class="mh-intro">
+   <p class="category">ИИ-помощник по личным финансам</p>
+   <h1 id="hero-title"><span class="mh-title" data-current aria-hidden="false">С деньгами можно<em>просто поговорить</em></span><span class="mh-title" aria-hidden="true">Какой картой<em>выгоднее платить?</em></span><span class="mh-title" aria-hidden="true">На что ушло<em>больше денег?</em></span><span class="mh-title" aria-hidden="true">Сколько денег<em>на всех счетах?</em></span><span class="mh-title" aria-hidden="true">Что скоро<em>спишется?</em></span><span class="mh-title" aria-hidden="true">Что я купил<em>в тот день?</em></span></h1>
+  </div>
+  <div class="mh-art">
+   <div class="mh-visual" id="mh-visual"><figure id="mh-scene-0" class="mh-scene" data-key="chat" data-current aria-hidden="false"><img class="mh-photo" src="/assets/landing-people-v1/hero-stories-20261202-chat.webp" srcset="/assets/landing-people-v1/hero-stories-20261202-chat-mobile.webp 720w, /assets/landing-people-v1/hero-stories-20261202-chat.webp 1320w" sizes="(max-width: 735px) calc(100vw - 22px), 56vw" fetchpriority="high" draggable="false" alt="Девушка смотрит на телефон на фоне оранжевого стекла"><figcaption class="bill insight">
+ <div class="from"><i class="face" aria-hidden="true"></i>Мани</div>
+ <span>На доставку ушло</span>
+ <strong>на 2 140 ₽ больше</strong>
+ <p>В октябре 4 заказа, в ноябре уже 6</p>
+</figcaption>
+</figure><figure id="mh-scene-1" class="mh-scene" data-key="cashback" aria-hidden="true"><img class="mh-photo" data-src="/assets/landing-people-v1/hero-stories-20261202-cashback.webp" data-srcset="/assets/landing-people-v1/hero-stories-20261202-cashback-mobile.webp 720w, /assets/landing-people-v1/hero-stories-20261202-cashback.webp 1100w" sizes="(max-width: 735px) calc(100vw - 22px), 56vw" decoding="async" draggable="false" alt="Покупатель сравнивает кэшбэк по карте перед оплатой продуктов">
+<figcaption class="bill cards">
+ <small>Кэшбэк за продукты</small>
+ <div class="mini-card"><i></i><b>5%</b><span>120 ₽</span></div>
+ <div class="mini-card"><i></i><b>1%</b><span>24 ₽</span></div>
+ <p>С покупки на 2 400 ₽</p>
+</figcaption>
+</figure><figure id="mh-scene-2" class="mh-scene" data-key="spending" aria-hidden="true"><img class="mh-photo" data-src="/assets/landing-people-v1/hero-stories-20261202-spending.webp" data-srcset="/assets/landing-people-v1/hero-stories-20261202-spending-mobile.webp 720w, /assets/landing-people-v1/hero-stories-20261202-spending.webp 1100w" sizes="(max-width: 735px) calc(100vw - 22px), 56vw" decoding="async" draggable="false" alt="Девушка за столом сравнивает два чека">
+<figcaption class="bill months">
+ <small>Расходы на доставку</small>
+ <strong>+2 140 ₽</strong>
+ <div class="bar" style="--pct:67.3%"><span>Октябрь</span><b>4 400 ₽</b></div>
+ <div class="bar" style="--pct:100%"><span>Ноябрь</span><b>6 540 ₽</b></div>
+</figcaption>
+</figure><figure id="mh-scene-3" class="mh-scene" data-key="accounts" aria-hidden="true"><img class="mh-photo" data-src="/assets/landing-people-v1/hero-stories-20261202-accounts.webp" data-srcset="/assets/landing-people-v1/hero-stories-20261202-accounts-mobile.webp 720w, /assets/landing-people-v1/hero-stories-20261202-accounts.webp 1100w" sizes="(max-width: 735px) calc(100vw - 22px), 56vw" decoding="async" draggable="false" alt="Девушка собирает карты в стеклянный держатель и смотрит сводку на телефоне">
+<figcaption class="bill balance">
+ <div class="logos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <small>Общий баланс</small>
+ <strong>248 670 ₽</strong>
+ <p>На счетах в 4 банках</p>
+</figcaption>
+</figure><figure id="mh-scene-4" class="mh-scene" data-key="payments" aria-hidden="true"><img class="mh-photo" data-src="/assets/landing-people-v1/hero-stories-20261202-payments.webp" data-srcset="/assets/landing-people-v1/hero-stories-20261202-payments-mobile.webp 720w, /assets/landing-people-v1/hero-stories-20261202-payments.webp 1100w" sizes="(max-width: 735px) calc(100vw - 22px), 56vw" decoding="async" draggable="false" alt="Девушка отмечает дату платежа в ежедневнике">
+<figcaption class="bill dates">
+ <small>Платежи в декабре</small>
+ <div><b>15</b><span>Связь<strong>1 800 ₽</strong></span></div>
+ <div><b>19</b><span>Подписка<strong>1 000 ₽</strong></span></div>
+</figcaption>
+</figure><figure id="mh-scene-5" class="mh-scene" data-key="receipts" aria-hidden="true"><img class="mh-photo" data-src="/assets/landing-people-v1/hero-stories-20261202-receipts.webp" data-srcset="/assets/landing-people-v1/hero-stories-20261202-receipts-mobile.webp 720w, /assets/landing-people-v1/hero-stories-20261202-receipts.webp 1100w" sizes="(max-width: 735px) calc(100vw - 22px), 56vw" decoding="async" draggable="false" alt="Мужчина сверяет бумажный чек с покупкой в телефоне">
+<figcaption class="bill ticket">
+ <small>Чек из магазина</small>
+ <div>Чай<b>201 ₽</b></div>
+ <div>Йогурт<b>158 ₽</b></div>
+ <div>Итого<b>359 ₽</b></div>
+</figcaption></figure></div>
+   <div class="mh-indicators" role="group" aria-label="Перейти к сценарию"><button type="button" class="mh-indicator" aria-label="Разговор с Мани" data-name="Разговор с Мани" aria-current="true" aria-controls="mh-scene-0 hero-title mh-description"><span aria-hidden="true"></span></button>
+<button type="button" class="mh-indicator" aria-label="Кэшбэк" data-name="Кэшбэк" aria-current="false" aria-controls="mh-scene-1 hero-title mh-description"><span aria-hidden="true"></span></button>
+<button type="button" class="mh-indicator" aria-label="Расходы" data-name="Расходы" aria-current="false" aria-controls="mh-scene-2 hero-title mh-description"><span aria-hidden="true"></span></button>
+<button type="button" class="mh-indicator" aria-label="Счета" data-name="Счета" aria-current="false" aria-controls="mh-scene-3 hero-title mh-description"><span aria-hidden="true"></span></button>
+<button type="button" class="mh-indicator" aria-label="Платежи" data-name="Платежи" aria-current="false" aria-controls="mh-scene-4 hero-title mh-description"><span aria-hidden="true"></span></button>
+<button type="button" class="mh-indicator" aria-label="Чеки и документы" data-name="Чеки и документы" aria-current="false" aria-controls="mh-scene-5 hero-title mh-description"><span aria-hidden="true"></span></button></div>
+  </div>
+  <div class="mh-action">
+   <div id="mh-description"><p class="mh-description" data-current aria-hidden="false">Мани собирает траты из разных банков. Спроси в чате, почему на доставку уходит больше денег</p><p class="mh-description" aria-hidden="true">Пока стоишь у кассы, сравни кэшбэк по своим картам в Мани. Не придётся открывать каждый банк</p><p class="mh-description" aria-hidden="true">Сравни два месяца в Мани. Открой категорию и посмотри, какие покупки изменили сумму</p><p class="mh-description" aria-hidden="true">Мани покажет общий баланс и операции по подключённым счетам. Больше не нужно складывать остатки в уме</p><p class="mh-description" aria-hidden="true">Посмотри ближайшие платежи и повторные списания в Мани, чтобы оставить нужную сумму на счёте</p><p class="mh-description" aria-hidden="true">Открой чек из операции в Мани. Если банк передал состав покупки, увидишь каждый товар и цену</p></div>
+   <div class="app-line"><a class="mh-cta open-app" href="https://webapp.moimani.ai/" data-product-cta data-early-access="hero" data-web-cta-label="Открыть Мани">Открыть Мани</a><p>В браузере телефона<br> без установки</p></div>
+  </div>
+  <span class="mh-visually-hidden mh-status" aria-live="polite"></span>
+ </div>
+</section>
+<div class="cookie-banner" data-cookie-banner role="status" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description" hidden>
+      <span class="cookie-icon" aria-hidden="true">🍪</span>
+      <div class="cookie-banner-copy"><strong id="cookie-consent-title">Cookie и аналитика</strong>
+      <p id="cookie-consent-description">Используем cookie для аналитики и рекламы. <a href="/cookie" target="_blank" rel="noopener">Подробнее</a></p></div>
+      <div class="cookie-actions"><button type="button" data-cookie-accept>Понятно</button></div>
+    </div>
+<div class="wrap">
+ <section id="security" class="trust">
+  <div><h2>Деньги остаются в банке</h2>
+   <p>Мани видит счета и операции, но не может переводить деньги или оплачивать покупки. <a href="/bezopasnost">Как устроен доступ</a></p>
+  </div>
+  <ul aria-label="Банки, которые можно подключить">
+   <li class="bank-intro">Можно подключить</li>
+   <li><img src="/assets/landing-people-v1/dialog-20261213-banks-tbank.svg" alt="">Т‑Банк</li>
+   <li><img src="/assets/landing-people-v1/dialog-20261213-banks-sber.svg" alt="">СберБанк</li>
+   <li><img src="/assets/landing-people-v1/dialog-20261213-banks-ozon.png" alt="">Ozon Банк</li>
+   <li><img src="/assets/landing-people-v1/dialog-20261213-banks-wb.png" alt="">ВБ Банк</li>
+  </ul>
+ </section>
+ <div id="features"><section class="block" id="live-signal" aria-labelledby="questions-title">
+  <div class="conversation">
+   <div class="compare">
+    <h2 id="questions-title">Что ты хочешь <br>узнать у Мани?</h2>
+    <p>Выбери тему и посмотри, как Мани объясняет цифры простыми словами</p>
+    <div class="prompts" role="group" aria-label="Примеры вопросов">
+     <button type="button" aria-pressed="true" data-topic="delivery">Доставка</button>
+     <button type="button" aria-pressed="false" data-topic="week">Траты за неделю</button>
+     <button type="button" aria-pressed="false" data-topic="upcoming">Платежи</button>
+     <button type="button" aria-pressed="false" data-topic="taxi">Такси</button>
+     <button type="button" aria-pressed="false" data-topic="trip">Отпуск</button>
+    </div>
+   </div>
+   <article id="tone" data-mani-character-switcher data-character="motivator">
+    <div class="chat-head"><div class="from"><picture><source data-tone-source type="image/webp" srcset="/assets/landing-people-v1/dialog-20261213-mani-head-mentor-114.webp" /><img data-tone-image src="/assets/landing-people-v1/dialog-20261213-mani-head-mentor-114.webp" width="960" height="960" alt="Белый Мани, Мотиватор" loading="lazy" /></picture>Мани</div><div class="mcs-selector" role="group" aria-label="Выбор характера Мани"><button class="mcs-option active" type="button" data-tone="motivator" aria-pressed="true">Мотиватор</button><button class="mcs-option" type="button" data-tone="fun" aria-pressed="false">Весельчак</button></div></div>
+    <div id="thread" aria-live="polite" aria-atomic="true">
+     <p class="user-msg">Почему на доставку ушло больше?</p>
+     <div class="mani-msg">
+      <strong>Ты чаще заказывал</strong>
+      <p>В октябре 4 заказа на 4 400 ₽, в ноябре 6 на 6 540 ₽. Средний чек даже снизился с 1 100 до 1 090 ₽</p>
+      <p>Два дополнительных заказа объясняют рост на 2 140 ₽</p>
+     </div>
+    </div>
+    <div class="source-data"><details class="clarity-operations"><summary><span>Показать операции</span></summary><ul><li><span>Заказ 1</span><b>1 290 ₽</b></li><li><span>Заказ 2</span><b>890 ₽</b></li><li><span>Заказ 3</span><b>1 240 ₽</b></li><li><span>Заказ 4</span><b>960 ₽</b></li><li><span>Заказ 5</span><b>1 180 ₽</b></li><li><span>Заказ 6</span><b>980 ₽</b></li></ul></details><button type="button" data-share-example>Поделиться примером</button><span data-example-share-result role="status"></span></div>
+    <p data-tone-quote hidden></p>
+    <small>Пример на вымышленных данных. Ответы ИИ стоит сверять с операциями</small>
+   </article>
+   <div class="chat-next"><a class="open-app" href="https://webapp.moimani.ai/?view=assistant" data-product-cta data-early-access="demo_chat" data-web-cta-label="Спросить Мани о своих деньгах">Спросить Мани о своих деньгах</a><a href="/sravnit-rashody#calculator" data-growth-handoff>Сравнить расходы за два месяца</a></div>
+  </div>
+ </section>
+ <section class="block" id="cashback">
+  <div class="cash">
+   <div class="intro">
+    <h2>Больше кэшбэка<br>за ту же покупку</h2>
+    <p>Пока кассир пробивает продукты, открой «Мой кешбэк» и выбери категорию. Мани покажет ставки по твоим картам в одном месте</p>
+   </div>
+   <figure class="cash-demo">
+    <figcaption>Покупка на 2 400 ₽</figcaption>
+    <div class="bar" style="--pct:100%"><span>Первая карта · 5%</span><b>120 ₽</b></div>
+    <div class="bar" style="--pct:20%"><span>Вторая карта · 1%</span><b>24 ₽</b></div>
+    <strong>С первой картой вернётся на 96 ₽ больше</strong>
+    <p>Ставки для примера. Реальный кэшбэк зависит от категории, лимитов и условий банка</p>
+   </figure>
+   <div class="more"><a class="open-app" href="https://webapp.moimani.ai/" data-product-cta data-early-access="cashback_feature" data-web-cta-label="Открыть Мани">Открыть Мани</a><a href="/keshbek-po-kartam" data-growth-handoff>Как сравнить кэшбэк</a></div>
+  </div>
+ </section>
+ <section class="block" id="phone-preview">
+  <div class="demo" id="interface" data-product-preview data-screen="month">
+   <div class="intro">
+    <h2>Мани на твоём <br>телефоне</h2>
+    <p>Посмотри, как всё устроено внутри</p>
+   </div>
+   <div class="choices" role="group" aria-label="Примеры экранов Мани">
+    <button type="button" aria-pressed="true" data-product-screen="month" aria-describedby="hint-month">Расходы за месяц</button><span id="hint-month">Сравни доходы и траты по всем счетам или выбери один банк. Найди списание по названию магазина</span>
+    <button type="button" aria-pressed="false" data-product-screen="receipt" aria-describedby="hint-receipt">Покупки и чеки</button><span id="hint-receipt">Посмотри, что именно купил и сколько стоил каждый товар. Состав чека доступен, если его передал банк</span>
+    <button type="button" aria-pressed="false" data-product-screen="chat" aria-describedby="hint-chat">Чат с Мани</button><span id="hint-chat">Напиши или продиктуй вопрос, приложи фото или документ. Например, попроси найти регулярные списания за месяц</span>
+   </div>
+   <figure class="screens"><img class="growth-screen" src="/assets/landing-people-v1/month-guide-20261130.webp" alt="Экран Мани «Деньги за месяц» с выбором периода, банка и поиском операций" width="390" height="410" loading="lazy" decoding="async"><img class="growth-screen" src="/assets/landing-people-v1/receipt-guide-20261130.webp" alt="Чек в Мани с двумя товарными позициями, количеством и итогом" width="390" height="410" loading="lazy" decoding="async"><img class="growth-screen" src="/assets/landing-people-v1/hero-stories-20261210-spending-chat.webp" alt="Чат Мани с примером разбора расходов за неделю"  loading="lazy" decoding="async"><figcaption>Пример экрана Мани с условными данными</figcaption></figure>
+   <div class="more"><a class="open-app" href="https://webapp.moimani.ai/" data-product-cta data-early-access="monthly_example" data-web-cta-label="Открыть Мани">Открыть Мани</a><a href="/pokupki-i-cheki" data-growth-handoff>Как найти чек</a></div>
+  </div>
+ </section>
+ </div><section class="block" id="how">
+  <div class="start">
+   <div class="intro"><h2>Начни с телефона</h2>
+    <p>Открой Мани в браузере и зарегистрируйся. Подключи банк, дождись загрузки операций и задай первый вопрос в чате</p>
+    <a class="quiet" href="/web-version">Как добавить Мани на главный экран</a>
+   </div>
+   <div id="early-access">
+    <p>На время открытого тестирования</p>
+    <strong>Доступ бесплатный</strong>
+    <p>Первые 1 000 участников сохранят доступ без абонентской платы. Для остальных планируем тарифы от 549 ₽ в месяц</p><p class="terms-note">Отдельные функции ИИ могут стать платными. <a href="/terms">Условия доступа</a></p>
+    <a class="open-app" href="https://webapp.moimani.ai/" data-product-cta data-early-access="final" data-web-cta-label="Открыть Мани">Открыть Мани</a>
+   </div>
+  </div>
+ </section>
+ <section id="faq" class="block questions">
+  <div><h2>Частые вопросы</h2><a class="quiet" href="/faq">Все вопросы и ответы</a></div>
+  <div>
+   <details><summary>Чем Мани отличается от приложения банка?</summary><p>Мани собирает доступные счета нескольких банков в одном месте. Можно увидеть общий баланс, найти операцию, проверить ближайшие платежи и обсудить расходы с ИИ</p></details>
+   <details><summary>Какие банки можно подключить?</summary><p>Т‑Банк, СберБанк, Ozon Банк и ВБ Банк. Глубина истории, виды счетов и доступность чеков зависят от банка</p></details>
+   <details><summary>Может ли Мани списать деньги?</summary><p>Нет. Подключение даёт доступ к данным для анализа. Мани не может совершать платежи и менять настройки банка. Банк можно отключить. <a href="/bezopasnost">Подробнее о данных и доступе</a></p></details>
+   <details><summary>Нужно что-то устанавливать?</summary><p>Нет. На iPhone открой Мани в Safari, на Android в Chrome. На компьютере используй QR-код для перехода на телефон. Если оставлял заявку раньше, приглашение уже не нужно</p><a href="/#waitlist-dialog" data-open-waitlist>Узнать о выходе в магазинах приложений</a></details>
+   <details id="future"><summary>Что появится дальше?</summary><p>Добавляем новые банки и улучшаем разбор расходов, когда в истории не хватает данных. Обновления появляются в браузере без переустановки</p></details>
+  </div>
+ </section>
+</div>
 
-<section class="clarity-section clarity-demo-section" id="live-signal"><div class="clarity-wrap"><header class="clarity-section-head"><p class="clarity-kicker">Один пример вместо десяти обещаний</p><h2>Цифра стала больше<br /><span>а что за ней?</span></h2><p>Допустим, на доставку ушло больше денег. Мани помогает перейти от общей суммы к операциям и обсудить их</p></header><div class="clarity-demo-grid"><article class="clarity-demo-data"><div class="clarity-demo-label">Условный пример · равные периоды по 30 дней</div><div class="clarity-comparison"><div><span>Раньше</span><strong>4 400 ₽</strong></div><span aria-hidden="true">→</span><div><span>Сейчас</span><strong>6 540 ₽</strong></div></div><div class="clarity-delta">Разница <strong>+2 140 ₽</strong></div><details class="clarity-operations"><summary>Из чего сложились 6 540 ₽ <span>Показать операции</span></summary><ul><li><span>Заказ 1</span><b>1 290 ₽</b></li><li><span>Заказ 2</span><b>890 ₽</b></li><li><span>Заказ 3</span><b>1 240 ₽</b></li><li><span>Заказ 4</span><b>960 ₽</b></li><li><span>Заказ 5</span><b>1 180 ₽</b></li><li><span>Заказ 6</span><b>980 ₽</b></li></ul></details><p>Рост суммы ещё не объясняет причину. Важно посмотреть заказы и сравнить одинаковые периоды</p></article>
-<article class="clarity-conversation mcs-section mcs-motivator" id="tone" data-mani-character-switcher data-character="motivator"><div class="clarity-conversation-top"><span>Как тебе удобнее общаться?</span><div class="mcs-selector" role="group" aria-label="Выбор характера Мани"><button class="mcs-option active" type="button" data-tone="motivator" aria-pressed="true">Мотиватор</button><button class="mcs-option" type="button" data-tone="fun" aria-pressed="false">Весельчак</button></div></div><p class="clarity-user-question">Почему доставка стала дороже?</p><div class="clarity-mani-answer"><picture><source data-tone-source type="image/webp" srcset="/assets/mani/character-switcher/mascots/motivator-pointing-960.webp" /><img data-tone-image src="/assets/mani/character-switcher/mascots/motivator-pointing-fixed-v3.png" width="960" height="960" alt="Белый Мани, Мотиватор" loading="lazy" /></picture><div class="mcs-quote"><p data-tone-quote aria-live="polite"><span class="mcs-quote-main">Расходы на доставку выросли<strong>+2&nbsp;140&nbsp;₽</strong></span><span class="mcs-quote-detail">Посмотрим, какие заказы дали рост</span></p></div></div><p class="clarity-example-note">Пример ответа на условных данных. Мани отвечает по доступным данным и может ошибаться</p><button class="clarity-text-button" type="button" data-share-example>Поделиться примером ↗</button><span class="clarity-share-result" data-example-share-result role="status"></span></article></div></div></section>
-
-<section class="clarity-section" id="how"><div class="clarity-wrap clarity-how-grid"><header class="clarity-section-head"><p class="clarity-kicker">Начни со своего телефона</p><h2>Открой на телефоне<br /><span>и начни со своего вопроса</span></h2><p>Ссылка открывает Мани в браузере смартфона. Установка из магазина не нужна. Веб версия работает на iPhone и Android</p><a class="clarity-inline-link" href="/web-version">Как добавить Мани на главный экран ↗</a></header><div class="clarity-steps"><article><span>Открой Мани</span><p>Перейди в веб версию на телефоне и создай аккаунт. На компьютере будет QR код для перехода</p></article><article><span>Подключи доступный банк</span><p>Пройди подключение и проверь, какие счета и операции загрузились</p></article><article><span>Посмотри расходы или задай вопрос</span><p>Начни с одной категории, операции или ближайшего платежа</p></article></div></div></section>
-
-<section class="clarity-section" id="security"><div class="clarity-wrap"><div class="clarity-security"><header><p class="clarity-kicker">Ты управляешь доступом</p><h2>Деньги остаются<br /><span>в твоём банке</span></h2><p>Мани показывает и анализирует данные. Переводить деньги, оплачивать покупки и менять настройки банка он не может</p><a class="clarity-inline-link" href="/bezopasnost">Как устроены подключение и данные ↗</a></header><div><article><h3>Только чтение</h3><p>Без переводов и покупок от твоего имени</p></article><article><h3>Ответы по твоему запросу</h3><p>Мани использует доступные данные для ответа. Подробности обработки описаны в политике</p></article><article><h3>Возможность отключить банк</h3><p>Управление подключением и запросом удаления данных</p></article></div></div></div></section>
-
-<section class="clarity-section" id="future"><div class="clarity-wrap clarity-future"><header class="clarity-section-head"><p class="clarity-kicker">Сейчас и дальше</p><h2>Понятный старт<br /><span>и развитие по делу</span></h2></header><div class="clarity-release-grid"><article><span class="clarity-release-label">Уже можно пользоваться</span><h3>Счета, расходы и разговор с Мани</h3><p>Подключение Сбера и Т Банка, месячная сводка, поиск операций, план платежей и чат с фото и документами</p><small>Поддержка зависит от банка и полноты данных</small></article><article><span class="clarity-release-label muted">Следующие улучшения</span><h3>Больше подключений и полезных объяснений</h3><p>Расширяем банковские сценарии и улучшаем работу с неполной историей. Приоритеты уточняем по реальным задачам</p><small>Обновления приходят в веб версию, переустанавливать её не нужно</small></article></div></div></section>
-
-<section class="clarity-section" id="early-access"><div class="clarity-wrap"><div class="clarity-invite"><div><p class="clarity-kicker">Мани уже можно открыть</p><h2>Познакомься с деньгами<br /><span>с новой стороны</span></h2><p>Открой веб приложение на смартфоне, создай аккаунт и начни с одного своего вопроса. Если ты оставлял заявку раньше, ждать приглашения больше не нужно</p><a class="nm-button nm-button-primary" href="https://webapp.moimani.ai/" data-product-cta data-early-access="final">Открыть Мани</a><p class="clarity-store-notice"><a href="/#waitlist-dialog" data-open-waitlist>Узнать о выходе в магазинах приложений</a></p></div><div class="clarity-offer"><span>Предложение на запуск</span><strong>0 ₽<small>в месяц навсегда</small></strong><p>Для первых 1000 пользователей</p><small>После первой тысячи новым пользователям от 549 ₽/мес</small><p class="clarity-offer-note">Пробуй в обычной жизни и рассказывай, чего не хватает. Идеи и сообщения об ошибках помогают сделать Мани полезнее</p></div></div></div></section>
-
-<section class="clarity-section nm-faq" id="faq"><div class="clarity-wrap clarity-faq-grid"><header class="clarity-section-head"><p class="clarity-kicker">Коротко о главном</p><h2>До первого<br /><span>знакомства</span></h2><a class="clarity-inline-link" href="/faq">Все вопросы и ответы ↗</a></header><div class="clarity-faq-list"><details><summary>Что такое Мани?</summary><p>Помощник по личным финансам: собирает доступные счета и операции подключённых банков, помогает смотреть расходы и задавать вопросы о загруженных данных</p></details><details><summary>Уже можно начать?</summary><p>Да, веб версия доступна всем желающим. Нажми «Открыть Мани» на смартфоне и зарегистрируйся. На компьютере откроется QR код для перехода на телефон</p></details><details><summary>Чем это отличается от приложения банка?</summary><p>В банковском приложении видны продукты этого банка. Мани собирает данные подключённых банков в одной картине, чтобы не сверять их по очереди. Возможность подключения и доступная история зависят от банка</p></details><details><summary>Нужно скачивать приложение?</summary><p>Нет, Мани уже работает в браузере смартфона. На iPhone открой его в Safari, на Android в Chrome. Можно добавить значок на главный экран. Ссылки на магазины появятся после публикации</p></details><details><summary>Будет ли работать мой банк?</summary><p>Сейчас доступны Сбер и Т Банк. Состав продуктов, деталей и истории зависит от банка. Другие банки будем добавлять постепенно</p></details></div></div></section>
-
-<section class="clarity-section clarity-bottom" id="contacts"><div class="clarity-wrap"><div class="clarity-contact-row"><div><p class="clarity-kicker">Связь с командой</p><h2>Есть вопрос или идея?</h2><p>Поможем разобраться и выслушаем предложения</p></div><div class="clarity-contact-actions"><a class="nm-button nm-button-secondary" href="https://t.me/eto_mani" target="_blank" rel="noopener noreferrer" data-contact-telegram data-social="telegram">Написать в Telegram ↗</a><button class="clarity-text-button" type="button" data-open-contact aria-haspopup="dialog" aria-controls="contact-dialog">Напишите нам</button></div></div><div class="clarity-contact-form-home"><form class="nm-contact-form" data-contact-form novalidate>
+<section class="clarity-section clarity-bottom" id="contacts"><div class="clarity-wrap"><div class="clarity-contact-row"><div><p class="clarity-kicker">Связь с командой</p><h2>Есть вопрос или идея?</h2><p>Напиши напрямую основателю. В профиле Мани выбери «Чат с основателем»</p></div><div class="clarity-contact-actions"><a class="nm-button nm-button-secondary" href="https://t.me/eto_mani" target="_blank" rel="noopener noreferrer" data-contact-telegram data-social="telegram">Написать в Telegram</a><button class="clarity-text-button" type="button" data-open-contact aria-haspopup="dialog" aria-controls="contact-dialog">Напишите нам</button></div></div><div class="clarity-contact-form-home"><form class="nm-contact-form" data-contact-form novalidate>
             <div class="nm-contact-form-head">
               <div><small>Обратная связь</small><h3>Напишите нам</h3></div>
             </div>
@@ -122,13 +255,13 @@
             <label class="nm-contact-consent"><input name="pdnConsent" type="checkbox" value="yes" required /><span>Согласен на обработку данных для ответа на обращение. <a href="/privacy" target="_blank" rel="noopener">Подробнее</a></span></label>
             <button class="nm-contact-submit" type="submit"><span>Отправить сообщение</span><b aria-hidden="true">→</b></button>
             <p class="nm-contact-result" data-contact-result role="status" aria-live="polite">Ответим по указанному email или в Telegram</p>
-          </form></div><nav class="clarity-social-row" id="social" aria-label="Следить за Мани"><span>Разборы и новости Мани</span><a href="https://t.me/eto_mani" data-social="telegram" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://www.youtube.com/@Mani.ai_app" data-social="youtube" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.instagram.com/moimani.ai" data-social="instagram" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://vkvideo.ru/@club240056458" data-social="vkvideo" target="_blank" rel="noopener noreferrer">VK Видео ↗</a><a href="https://dzen.ru/user/k88jy5w3kcoxjabefs8g_u6d1ve" data-social="dzen" target="_blank" rel="noopener noreferrer">Дзен ↗</a></nav></div></section>
+          </form></div><nav class="clarity-social-row" id="social" aria-label="Следить за Мани"><span>Разборы и новости Мани</span><a href="https://t.me/eto_mani" data-social="telegram" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://www.youtube.com/@Mani.ai_app" data-social="youtube" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.instagram.com/moimani.ai" data-social="instagram" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://vkvideo.ru/@club240056458" data-social="vkvideo" target="_blank" rel="noopener noreferrer">VK Видео</a><a href="https://dzen.ru/user/k88jy5w3kcoxjabefs8g_u6d1ve" data-social="dzen" target="_blank" rel="noopener noreferrer">Дзен</a></nav></div></section>
 </main>
     <footer class="nm-footer" id="site-footer">
       <div class="nm-container nm-footer-grid">
         <div class="nm-footer-brand"><a href="/#top" aria-label="mani, наверх"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><p>mani. Финансовый радар с характером</p></div>
         <nav aria-label="Навигация в подвале"><a href="/#about">О приложении</a><a href="/#features">Возможности</a><a href="/#security">Безопасность</a><a href="/#contacts">Контакты</a><a href="/guides">Гайды</a><a href="/faq">FAQ</a></nav>
-        <nav aria-label="Юридические документы"><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
+        <nav aria-label="Юридические документы"><a href="/terms">Пользовательское соглашение</a><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
         <p class="nm-copyright">© 2026 mani</p>
       </div>
     </footer>
@@ -184,17 +317,11 @@
 
     <div class="toast" data-toast role="status" aria-live="polite"></div>
     <a class="mobile-sticky-cta" href="https://webapp.moimani.ai/" data-product-cta data-early-access="mobile-sticky">Открыть Мани</a>
-    <div class="cookie-banner" data-cookie-banner role="status" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description" hidden>
-      <span class="cookie-icon" aria-hidden="true">🍪</span>
-      <div class="cookie-banner-copy"><strong id="cookie-consent-title">Cookie и аналитика</strong>
-      <p id="cookie-consent-description">Используем cookie и аналитику Google, Яндекса и Top.Mail.Ru, чтобы измерять работу сайта и улучшать рекламу. Без телефона, email и комментариев. Подробнее можно узнать <a href="/cookie" target="_blank" rel="noopener">в политике cookie</a></p></div>
-      <div class="cookie-actions"><button type="button" data-cookie-accept>Понятно</button></div>
-    </div>
     <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3681438;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript>
-    <script src="analytics-client.js?v=20260918-release-1"></script>
+    <script async src="analytics-client.js?v=ac27e1d875bd"></script>
     <script src="product-config.js?v=20261106-clarity"></script>
-    <script src="product-status.js?v=20261106-clarity"></script>
-    <script src="script.js?v=20261106-clarity"></script>
+    <script src="/assets/landing-people-v1/product-status-growth-20261130.js"></script>
+    <script src="/assets/landing-people-v1/dialog-20261213-site.js"></script>
     <script src="clarity-home.js?v=20261107-screens-1"></script>
   </body>
 </html>
