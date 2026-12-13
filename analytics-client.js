@@ -2,15 +2,48 @@
   // One loading policy on every page; an explicit opt-out remains an opt-out
   const externalAllowed = () => {
     if (["localhost", "127.0.0.1", "::1", "[::1]"].includes(location.hostname)) return false;
-    try { return localStorage.getItem("maniCookieConsent") !== "necessary"; }
-    catch { return false; }
+    try {
+      const value = localStorage.getItem("maniCookieConsent");
+      return value === null || value === "acknowledged" || value === "accepted";
+    } catch { return false; }
   };
+  window.maniExternalAnalyticsAllowed = externalAllowed;
+  function syncExternalConsent() {
+    // This is a policy observation, never an explicit analytics grant.
+    // A server event separately requires a new registration-contract receipt.
+    let serverConsent='unavailable',policyRead='unknown';
+    try {
+      const stored=localStorage.getItem('maniCookieConsent');
+      if(stored==='necessary'){serverConsent='necessary';policyRead='denied';}
+      else if(stored===null||stored==='acknowledged'||stored==='accepted'){serverConsent='unknown';policyRead='not_denied';}
+    } catch {}
+    try {
+      // Only the canonical landing origin observes its own existing opt-out.
+      if(location.hostname!=='moimani.ai')return;
+      const attributes='; Domain=moimani.ai; Path=/; Max-Age=31536000; Secure; SameSite=Lax';
+      const write=(name,value)=>{document.cookie=name+'='+value+attributes;};
+      write('mani_policy_read_v1','unknown');
+      write('mani_analytics',serverConsent);
+      write('mani_server_analytics_v1',serverConsent);
+      if(policyRead==='not_denied'){
+        const flags=document.cookie.split(';').map(part=>part.trim());
+        const single=(name,value)=>{const values=flags.filter(part=>part.startsWith(name+'='));return values.length===1&&values[0]===name+'='+value;};
+        if(!single('mani_policy_read_v1','unknown')||!single('mani_analytics','unknown')||!single('mani_server_analytics_v1','unknown'))return;
+      }
+      write('mani_policy_read_v1',policyRead);
+    } catch {
+      for(const [name,value] of [['mani_analytics','unavailable'],['mani_server_analytics_v1','unavailable'],['mani_policy_read_v1','unknown']]){
+        try { document.cookie=name+'='+value+'; Domain=moimani.ai; Path=/; Max-Age=31536000; Secure; SameSite=Lax'; } catch {}
+      }
+    }
+  }
   function loadExternal() {
+    syncExternalConsent();
     if (!externalAllowed()) return;
     if (!window.maniAnalyticsLoaded) {
       window.maniAnalyticsLoaded = true;
       window.dataLayer = window.dataLayer || [];
-      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag = window.gtag || function () { if (externalAllowed()) window.dataLayer.push(arguments); };
       window.gtag("js", new Date());
       window.gtag("config", "G-P6TDY2N5FK");
       const script = document.createElement("script");
@@ -20,7 +53,7 @@
     }
     if (!window.maniYandexMetricaLoaded) {
       window.maniYandexMetricaLoaded = true;
-      window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+      window.ym = window.ym || function () { if (externalAllowed()) (window.ym.a = window.ym.a || []).push(arguments); };
       window.ym.l = Date.now();
       const script = document.createElement("script");
       script.async = true;
@@ -208,6 +241,7 @@
   }
 
   function captureConsentAttribution() {
+    syncExternalConsent();
     const snapshot = currentAttribution();
     if (!storageGet("localStorage", firstAttributionKey)) {
       storageSet("localStorage", firstAttributionKey, JSON.stringify(snapshot));
