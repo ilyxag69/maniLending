@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script data-mani-early-handoff>
+      document.addEventListener("click", function (event) {
+        try {
+          const link = event.target?.closest?.("a[data-product-cta]");
+          if (!link || link.getAttribute("aria-disabled") === "true") return;
+          const url = new URL(link.href);
+          if (url.origin !== "https://webapp.moimani.ai" || url.username || url.password) return;
+          const current = new URL(location.href).searchParams;
+          for (const key of ["source", "medium", "campaign", "content", "term"]) {
+            const value = current.get(`utm_${key}`);
+            if (value) url.searchParams.set(`utm_${key}`, value.replace(/[\r\n\t]/g, " ").slice(0, 100));
+          }
+          link.href = url.href;
+        } catch {}
+      }, true);
+    </script>
+  <title>Как вести бюджет без подключения банка | Мани</title>
+  <meta name="description" content="Внеси доход вручную, отсканируй чек и проверь расходы по каждому товару. На примере покупки за 590 ₽ показываем, как вести учёт наличных в Мани" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://moimani.ai/byudzhet-bez-banka" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="mani" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:url" content="https://moimani.ai/byudzhet-bez-banka" />
+  <meta property="og:title" content="Как вести бюджет без подключения банка | Мани" />
+  <meta property="og:description" content="Внеси доход вручную, отсканируй чек и проверь расходы по каждому товару. На примере покупки за 590 ₽ показываем, как вести учёт наличных в Мани" />
+  <meta property="og:image" content="https://moimani.ai/og-image-v6.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="mani, ИИ-помощник по личным финансам" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Как вести бюджет без подключения банка | Мани" />
+  <meta name="twitter:description" content="Внеси доход вручную, отсканируй чек и проверь расходы по каждому товару. На примере покупки за 590 ₽ показываем, как вести учёт наличных в Мани" />
+  <meta name="twitter:image" content="https://moimani.ai/og-image-v6.jpg" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="preload" href="/assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/guide-base.min.css?v=20260923-1" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20260902-mobile-polish-1" />
+  <link rel="stylesheet" href="/secondary-pages-modern.css?v=20260903-unified-1" />
+<link rel="stylesheet" href="/guide-pages.css?v=20260923-links-2" />
+
+
+
+  <link rel="stylesheet" href="/release-readiness.css?v=20260918-1" />
+<link rel="stylesheet" href="/launch-20261027.css?v=20261020-1" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Как вести бюджет без подключения банка","description":"Внеси доход вручную, отсканируй чек и проверь расходы по каждому товару. На примере покупки за 590 ₽ показываем, как вести учёт наличных в Мани","inLanguage":"ru-RU","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Organization","name":"Команда mani","url":"https://moimani.ai/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://moimani.ai/byudzhet-bez-banka"},"image":"https://moimani.ai/og-image-v6.jpg"}</script>
+<link rel="stylesheet" href="/clarity-shell.css?v=20261106-1" />
+<link rel="stylesheet" href="/site-footer.css?v=20261106-air-1" />
+<link rel="stylesheet" href="/assets/landing-people-v1/growth-20261130.css">
+<style data-mani-mobile-entry>
+@media (max-width: 370px) {
+  html body.nm-page header.nm-header,
+  html body.nm-page header.nm-header.is-compact {
+    gap: 6px !important;
+    padding-inline: 10px !important;
+  }
+  html body.nm-page header.nm-header a.nm-button.nm-header-cta[data-product-cta] {
+    display: inline-flex !important;
+    padding-inline: 9px !important;
+    white-space: nowrap;
+  }
+}
+</style>
+<meta name="color-scheme" content="light dark" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://moimani.ai/"},{"@type":"ListItem","position":2,"name":"Гайды","item":"https://moimani.ai/guides"},{"@type":"ListItem","position":3,"name":"Бюджет без банка","item":"https://moimani.ai/byudzhet-bez-banka"}]}</script>
+<link rel="stylesheet" href="/assets/landing-people-v1/budget-20261214.css"/>
+</head>
+<body class="nm-page nm-secondary-page gp-site-page budget-guide">
+  <header class="header nm-header"><a class="logo nm-logo" href="/" aria-label="mani, на главную"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><nav class="nav nm-nav" aria-label="Основная навигация"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a></nav><a class="nm-button nm-button-primary nm-header-cta" href="https://webapp.moimani.ai/" data-product-cta data-early-access="header">Открыть Мани</a><button class="menu nm-menu" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button></header>
+<div class="mobile-menu-panel nm-mobile-menu" aria-hidden="true"><nav aria-label="Мобильное меню"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a><a href="/faq">Вопросы и ответы</a><a href="/#contacts">Связь с командой</a></nav><a class="nm-button nm-button-primary" href="https://webapp.moimani.ai/" data-product-cta data-early-access="mobile-menu">Открыть Мани</a></div>
+
+  <main class="gp-page"><p class="gp-launch-note" data-launch-state role="status">Веб версия уже доступна</p><nav class="gp-breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/guides">Гайды</a><span aria-hidden="true">/</span><span>Бюджет без банка</span></nav>
+<section class="gp-hero gp-glass"><div>
+  <p class="gp-kicker">Наличные и чеки</p>
+  <h1>Как вести бюджет <span>без подключения банка</span></h1>
+  <p class="gp-lead">У тебя было 5 000 ₽, после магазина осталось 4 410 ₽. А на что ушли 590 ₽? Сканируй чек в Мани, чтобы видеть цену каждого товара. Банк можно не подключать</p>
+</div></section><div class="gp-layout">
+  <article class="gp-section gp-glass gp-article-body">
+    <section>
+      <h2>С чего начать учёт наличных</h2>
+      <p>Открой «Наличные» и укажи, сколько денег у тебя на руках. Для этого есть «Начальный остаток». Когда получишь деньги, выбери «Получил наличные» и внеси сумму</p>
+      <p>Если в кошельке уже лежат 5 000 ₽, достаточно внести их один раз как остаток. Если добавить ту же сумму ещё и как доход, остаток удвоится</p>
+    </section>
+    <section>
+      <h2>Как добавить покупку по чеку</h2>
+      <ol>
+        <li>На главной в Мани нажми «Сканировать чек» и разреши доступ к камере</li>
+        <li>Наведи камеру на кассовый QR внизу чека. Иногда рядом печатают ещё один для оплаты</li>
+        <li>Сверь магазин, сумму и товары. Если платил наличными, выбери «Учесть наличными»</li>
+      </ol>
+      <p>Возьмём обычный поход в магазин. В «Покупках» можно посмотреть, из чего сложилась сумма</p>
+      <dl class="basket"><div><dt>Кофе</dt><dd>420 ₽</dd></div><div><dt>Молоко</dt><dd>105 ₽</dd></div><div><dt>Хлеб</dt><dd>65 ₽</dd></div><div><dt>Итого</dt><dd>590 ₽</dd></div></dl>
+      <p>После подтверждения расхода останется 4 410 ₽. В следующий раз можно сравнить цену кофе в двух чеках, даже если ты расплачивался в разных магазинах</p>
+      <p>Если уже внёс 590 ₽ вручную, проверь предложенную Мани операцию и привяжи к ней чек. Так одна покупка не попадёт в расходы дважды</p>
+    </section>
+    <section>
+      <h2>А если я плачу картой?</h2>
+      <p>Без подключения банка тоже можно вести учёт покупок по чекам. Сканируй чек, чтобы сохранить товары и цены. Пропусти «Учесть наличными», тогда сумма в кошельке не изменится</p>
+      <p>Без доступа к банку Мани не увидит другие списания по карте. Если захочешь сверяться с банковскими операциями, <a href="/bezopasnost" data-growth-handoff>посмотри, как устроено подключение</a></p>
+    </section>
+    <section>
+      <h2>Что делать, если чека нет или он не загрузился?</h2>
+      <p>Заплатил наличными на рынке или за проезд? Открой «Наличные», выбери «Потратил наличные» и укажи сумму. Остаток изменится и без чека</p>
+      <p>Если бумажный чек есть, но Мани пока не получил данные из ФНС, повтори сканирование позже. Товары и цены появятся, когда будет доступен состав чека</p>
+      <p><a href="/pokupki-i-cheki#scan" data-growth-handoff>Как проверить чек и связать его с покупкой</a></p>
+    </section>
+    <section>
+      <h2>Как проверить себя в конце недели</h2>
+      <p>Сравни остаток в Мани с наличными в кошельке. Если в Мани на 100 ₽ больше, вспомни мелкие траты без чека. Если меньше, проверь, не внёс ли одну покупку два раза</p>
+      <p>Попробуй <a href="/#budget" data-growth-handoff>пример с чеком на 590 ₽</a> прямо на сайте, без регистрации</p>
+    </section>
+  </article>
+  <aside class="gp-side">
+    <section class="gp-cta gp-glass">
+      <h2>Начни с одного чека</h2>
+      <p>Открой Мани на телефоне и нажми «Сканировать чек». Подключать банк для этого не нужно</p>
+      <a class="gp-button" href="https://webapp.moimani.ai/" data-product-cta data-early-access="cash_budget_guide">Открыть Мани</a>
+    </section>
+    <section class="gp-related gp-glass">
+      <h2>По теме</h2>
+      <nav><a href="/pokupki-i-cheki" data-growth-handoff>Как сканировать чек и проверить товары</a><a href="/razbor-bankovskoy-vypiski" data-growth-handoff>Как найти операцию в выписке</a><a href="/neznakomoe-spisanie" data-growth-handoff>Что делать при незнакомом списании</a>
+        <a href="/start-mani">Как начать пользоваться Мани</a>
+        <a href="/dannye-v-mani">Как проверить данные в Мани</a>
+        <a href="/voprosy-mani">Что спросить у Мани о расходах</a>
+      </nav>
+    </section>
+  </aside>
+</div>
+</main>
+
+  <footer class="nm-footer" id="site-footer">
+      <div class="nm-container nm-footer-grid">
+        <div class="nm-footer-brand"><a href="/#top" aria-label="mani, наверх"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><p>mani. Финансовый радар с характером</p></div>
+        <nav aria-label="Навигация в подвале"><a href="/#about">О приложении</a><a href="/#features">Возможности</a><a href="/#security">Безопасность</a><a href="/#contacts">Контакты</a><a href="/guides">Гайды</a><a href="/faq">FAQ</a></nav>
+        <nav aria-label="Юридические документы"><a href="/terms">Пользовательское соглашение</a><a href="/privacy">Конфиденциальность</a><a href="/cookie">Cookie</a><a href="/soglasie">Согласие на обработку</a><a href="/delete-account">Удаление аккаунта</a></nav>
+        <p class="nm-copyright">© 2026 mani</p>
+      </div>
+    </footer>
+  <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3681438;js=na" style="position:absolute;left:-9999px" alt="Top.Mail.Ru" /></div></noscript>
+  <script src="/analytics-client.js?v=ac27e1d875bd"></script><script src="/product-config.js?v=20261106-clarity"></script><script src="/assets/landing-people-v1/product-status-growth-20261130.js"></script><script src="/page-analytics.js?v=50fbf75c93f2"></script>
+  <script>const menu=document.querySelector('.nm-menu'),nav=document.querySelector('.nm-mobile-menu');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)});</script>
+</body>
+</html>

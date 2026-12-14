@@ -53,6 +53,8 @@ RewriteCond %{THE_REQUEST} \s/+neznakomoe-spisanie\.html[\s?] [NC]
 RewriteRule ^neznakomoe-spisanie\.html$ /neznakomoe-spisanie [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+byudzhet-do-zarplaty\.html[\s?] [NC]
 RewriteRule ^byudzhet-do-zarplaty\.html$ /byudzhet-do-zarplaty [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+byudzhet-bez-banka\.html[\s?] [NC]
+RewriteRule ^byudzhet-bez-banka\.html$ /byudzhet-bez-banka [R=301,L]
 RewriteRule ^consent(?:\.html)?$ /soglasie [R=301,L]
 RewriteRule ^cookies(?:\.html)?$ /cookie [R=301,L]
 RewriteRule ^data/ - [F,L]
@@ -89,6 +91,7 @@ RewriteRule ^obiedinit-scheta/?$ /obiedinit-scheta.html [L]
 RewriteRule ^dve-karty-na-odin-schet/?$ /dve-karty-na-odin-schet.html [L]
 RewriteRule ^neznakomoe-spisanie/?$ /neznakomoe-spisanie.html [L]
 RewriteRule ^byudzhet-do-zarplaty/?$ /byudzhet-do-zarplaty.html [L]
+RewriteRule ^byudzhet-bez-banka/?$ /byudzhet-bez-banka.html [L]
 
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"

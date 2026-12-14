@@ -64,6 +64,8 @@
 
 <link rel="stylesheet" href="/assets/landing-people-v1/dialog-20261214-contrast.css">
 <script defer src="/assets/landing-people-v1/dialog-20261213-simple.js"></script>
+<link rel="stylesheet" href="/assets/landing-people-v1/budget-20261214.css" />
+<script defer src="/assets/landing-people-v1/budget-20261214.js"></script>
 </head>
   <body class="nm-page clarity-home mani-story-home fresh" data-hero-cta-screen>
 <header class="header nm-header"><a class="logo nm-logo" href="/" aria-label="mani, на главную"><img src="/assets/brand/mani-black.png" width="626" height="213" alt="mani" data-brand-logo /></a><nav class="nav nm-nav" aria-label="Основная навигация"><a href="/#features">Возможности</a><a href="/#how">Как это работает</a><a href="/bezopasnost">Безопасность</a><a href="/guides">Гайды</a></nav><a class="nm-button nm-button-primary nm-header-cta" href="https://webapp.moimani.ai/" data-product-cta data-early-access="header">Открыть Мани</a><button class="menu nm-menu" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button></header>
@@ -74,7 +76,7 @@
  <div class="mh-layout" role="region" aria-label="Возможности Мани" aria-roledescription="карусель">
   <div class="mh-intro">
    <p class="category">ИИ-помощник по личным финансам</p>
-   <h1 id="hero-title"><span class="mh-title" data-current aria-hidden="false">С деньгами можно<em>просто поговорить</em></span><span class="mh-title" aria-hidden="true">Какой картой<em>выгоднее платить?</em></span><span class="mh-title" aria-hidden="true">На что ушло<em>больше денег?</em></span><span class="mh-title" aria-hidden="true">Сколько денег<em>на всех счетах?</em></span><span class="mh-title" aria-hidden="true">Что скоро<em>спишется?</em></span><span class="mh-title" aria-hidden="true">Что я купил<em>в тот день?</em></span></h1>
+   <h1 id="hero-title"><span class="mh-title" data-current aria-hidden="false">С деньгами можно<em>просто поговорить</em></span><span class="mh-title" aria-hidden="true">Какой картой<em>выгоднее платить?</em></span><span class="mh-title" aria-hidden="true">На что ушло<em>больше денег?</em></span><span class="mh-title" aria-hidden="true">Сколько денег<em>на всех счетах?</em></span><span class="mh-title" aria-hidden="true">Что скоро<em>спишется?</em></span><span class="mh-title" aria-hidden="true">Веди бюджет<em>без банка</em></span></h1>
   </div>
   <div class="mh-art">
    <div class="mh-visual" id="mh-visual"><figure id="mh-scene-0" class="mh-scene" data-key="chat" data-current aria-hidden="false"><img class="mh-photo" src="/assets/landing-people-v1/hero-stories-20261202-chat.webp" srcset="/assets/landing-people-v1/hero-stories-20261202-chat-mobile.webp 720w, /assets/landing-people-v1/hero-stories-20261202-chat.webp 1320w" sizes="(max-width: 735px) calc(100vw - 22px), 56vw" fetchpriority="high" draggable="false" alt="Девушка смотрит на телефон на фоне оранжевого стекла"><figcaption class="bill insight">
@@ -111,21 +113,22 @@
  <div><b>19</b><span>Подписка<strong>1 000 ₽</strong></span></div>
 </figcaption>
 </figure><figure id="mh-scene-5" class="mh-scene" data-key="receipts" aria-hidden="true"><img class="mh-photo" data-src="/assets/landing-people-v1/hero-stories-20261202-receipts.webp" data-srcset="/assets/landing-people-v1/hero-stories-20261202-receipts-mobile.webp 720w, /assets/landing-people-v1/hero-stories-20261202-receipts.webp 1100w" sizes="(max-width: 735px) calc(100vw - 22px), 56vw" decoding="async" draggable="false" alt="Мужчина сверяет бумажный чек с покупкой в телефоне">
-<figcaption class="bill ticket">
- <small>Чек из магазина</small>
- <div>Чай<b>201 ₽</b></div>
- <div>Йогурт<b>158 ₽</b></div>
- <div>Итого<b>359 ₽</b></div>
+<figcaption class="bill slip">
+<small>Чек из магазина</small>
+<div><span>Кофе</span><b>420 ₽</b></div>
+<div><span>Молоко</span><b>105 ₽</b></div>
+<div><span>Хлеб</span><b>65 ₽</b></div>
+<div class="total"><span>Итого</span><b>590 ₽</b></div>
 </figcaption></figure></div>
    <div class="mh-indicators" role="group" aria-label="Перейти к сценарию"><button type="button" class="mh-indicator" aria-label="Разговор с Мани" data-name="Разговор с Мани" aria-current="true" aria-controls="mh-scene-0 hero-title mh-description"><span aria-hidden="true"></span></button>
 <button type="button" class="mh-indicator" aria-label="Кэшбэк" data-name="Кэшбэк" aria-current="false" aria-controls="mh-scene-1 hero-title mh-description"><span aria-hidden="true"></span></button>
 <button type="button" class="mh-indicator" aria-label="Расходы" data-name="Расходы" aria-current="false" aria-controls="mh-scene-2 hero-title mh-description"><span aria-hidden="true"></span></button>
 <button type="button" class="mh-indicator" aria-label="Счета" data-name="Счета" aria-current="false" aria-controls="mh-scene-3 hero-title mh-description"><span aria-hidden="true"></span></button>
 <button type="button" class="mh-indicator" aria-label="Платежи" data-name="Платежи" aria-current="false" aria-controls="mh-scene-4 hero-title mh-description"><span aria-hidden="true"></span></button>
-<button type="button" class="mh-indicator" aria-label="Чеки и документы" data-name="Чеки и документы" aria-current="false" aria-controls="mh-scene-5 hero-title mh-description"><span aria-hidden="true"></span></button></div>
+<button type="button" class="mh-indicator" aria-label="Бюджет без банка" data-name="Бюджет без банка" aria-current="false" aria-controls="mh-scene-5 hero-title mh-description"><span aria-hidden="true"></span></button></div>
   </div>
   <div class="mh-action">
-   <div id="mh-description"><p class="mh-description" data-current aria-hidden="false">Мани собирает траты из разных банков. Спроси в чате, почему на доставку уходит больше денег</p><p class="mh-description" aria-hidden="true">Пока стоишь у кассы, сравни кэшбэк по своим картам в Мани. Не придётся открывать каждый банк</p><p class="mh-description" aria-hidden="true">Сравни два месяца в Мани. Открой категорию и посмотри, какие покупки изменили сумму</p><p class="mh-description" aria-hidden="true">Мани покажет общий баланс и операции по подключённым счетам. Больше не нужно складывать остатки в уме</p><p class="mh-description" aria-hidden="true">Посмотри ближайшие платежи и повторные списания в Мани, чтобы оставить нужную сумму на счёте</p><p class="mh-description" aria-hidden="true">Открой чек из операции в Мани. Если банк передал состав покупки, увидишь каждый товар и цену</p></div>
+   <div id="mh-description"><p class="mh-description" data-current aria-hidden="false">Мани собирает траты из разных банков. Спроси в чате, почему на доставку уходит больше денег</p><p class="mh-description" aria-hidden="true">Пока стоишь у кассы, сравни кэшбэк по своим картам в Мани. Не придётся открывать каждый банк</p><p class="mh-description" aria-hidden="true">Сравни два месяца в Мани. Открой категорию и посмотри, какие покупки изменили сумму</p><p class="mh-description" aria-hidden="true">Мани покажет общий баланс и операции по подключённым счетам. Больше не нужно складывать остатки в уме</p><p class="mh-description" aria-hidden="true">Посмотри ближайшие платежи и повторные списания в Мани, чтобы оставить нужную сумму на счёте</p><p class="mh-description" aria-hidden="true">Внеси доход вручную и сканируй QR‑коды на чеках. Мани покажет, что ты купил и сколько стоил каждый товар</p></div>
    <div class="app-line"><a class="mh-cta open-app" href="https://webapp.moimani.ai/" data-product-cta data-early-access="hero" data-web-cta-label="Открыть Мани">Открыть Мани</a><p>В браузере телефона<br> без установки</p></div>
   </div>
   <span class="mh-visually-hidden mh-status" aria-live="polite"></span>
@@ -138,18 +141,33 @@
       <div class="cookie-actions"><button type="button" data-cookie-accept>Понятно</button></div>
     </div>
 <div class="wrap">
- <section id="security" class="trust">
-  <div><h2>Деньги остаются в банке</h2>
-   <p>Мани видит счета и операции, но не может переводить деньги или оплачивать покупки. <a href="/bezopasnost">Как устроен доступ</a></p>
+ <section id="security" class="wrap paths">
+ <div id="budget" class="switch" role="group" aria-label="Как начать">
+  <button type="button" aria-pressed="true" aria-controls="cash">Без банка</button>
+  <button type="button" aria-pressed="false" aria-controls="bank">С банком</button>
+ </div>
+ <div id="cash" class="path">
+  <div class="explain"><h2>Начни с одного чека</h2>
+   <p>Укажи свой остаток в разделе «Наличные». Нажми «Сканировать чек» и наведи камеру на QR‑код</p>
+   <p>Товары и цены появятся в «Покупках». Если платил наличными, подтверди расход, и Мани пересчитает остаток</p>
+   <a data-growth-handoff href="/byudzhet-bez-banka">Как вести бюджет без банка</a>
   </div>
-  <ul aria-label="Банки, которые можно подключить">
-   <li class="bank-intro">Можно подключить</li>
+  <div class="sample" aria-label="Пример расчёта">
+   <div class="sample-head"><span>Пример покупки</span><strong>590 ₽</strong></div>
+   <div class="numbers" aria-live="polite"><div><span>Наличные</span><b id="balance">5 000 ₽</b></div><div class="meter"><div></div></div></div>
+   <button id="apply" type="button">Учесть наличными</button>
+  </div>
+ </div>
+ <div id="bank" class="path" hidden>
+  <div class="explain"><h2>Собери счета в одном месте</h2><p>Подключи банк, чтобы видеть баланс и операции. Мани не может переводить деньги или оплачивать покупки</p><a href="/bezopasnost">Как устроен доступ</a></div>
+  <div class="trust"><ul aria-label="Банки, которые можно подключить">
    <li><img src="/assets/landing-people-v1/dialog-20261213-banks-tbank.svg" alt="">Т‑Банк</li>
    <li><img src="/assets/landing-people-v1/dialog-20261213-banks-sber.svg" alt="">СберБанк</li>
    <li><img src="/assets/landing-people-v1/dialog-20261213-banks-ozon.png" alt="">Ozon Банк</li>
    <li><img src="/assets/landing-people-v1/dialog-20261213-banks-wb.png" alt="">ВБ Банк</li>
-  </ul>
- </section>
+  </ul></div>
+ </div>
+</section>
  <div id="features"><section class="block" id="live-signal" aria-labelledby="questions-title">
   <div class="conversation">
    <div class="compare">
@@ -214,7 +232,7 @@
  </div><section class="block" id="how">
   <div class="start">
    <div class="intro"><h2>Начни с телефона</h2>
-    <p>Открой Мани в браузере и зарегистрируйся. Подключи банк, дождись загрузки операций и задай первый вопрос в чате</p>
+    <p>Открой Мани в браузере и зарегистрируйся. Начни с чека или подключи банк, чтобы видеть операции по карте</p>
     <a class="quiet" href="/web-version">Как добавить Мани на главный экран</a>
    </div>
    <div id="early-access">
@@ -229,6 +247,9 @@
   <div><h2>Частые вопросы</h2><a class="quiet" href="/faq">Все вопросы и ответы</a></div>
   <div>
    <details><summary>Чем Мани отличается от приложения банка?</summary><p>Мани собирает доступные счета нескольких банков в одном месте. Можно увидеть общий баланс, найти операцию, проверить ближайшие платежи и обсудить расходы с ИИ</p></details>
+   <details><summary>Как внести доход вручную?</summary><p>Открой «Наличные» и выбери «Получил наличные». Если деньги уже были на руках, укажи их в разделе «Начальный остаток»</p></details>
+ <details><summary>А если я платил картой?</summary><p>Чек можно сканировать и без подключения банка. В «Покупках» увидишь товары и цены, если они есть в чеке. Для сверки со списанием по карте подключи банк</p></details>
+ <details><summary>Что делать, если чека нет?</summary><p>Если платил наличными, открой «Наличные», выбери «Потратил наличные» и введи сумму</p></details>
    <details><summary>Какие банки можно подключить?</summary><p>Т‑Банк, СберБанк, Ozon Банк и ВБ Банк. Глубина истории, виды счетов и доступность чеков зависят от банка</p></details>
    <details><summary>Может ли Мани списать деньги?</summary><p>Нет. Подключение даёт доступ к данным для анализа. Мани не может совершать платежи и менять настройки банка. Банк можно отключить. <a href="/bezopasnost">Подробнее о данных и доступе</a></p></details>
    <details><summary>Нужно что-то устанавливать?</summary><p>Нет. На iPhone открой Мани в Safari, на Android в Chrome. На компьютере используй QR-код для перехода на телефон. Если оставлял заявку раньше, приглашение уже не нужно</p><a href="/#waitlist-dialog" data-open-waitlist>Узнать о выходе в магазинах приложений</a></details>
